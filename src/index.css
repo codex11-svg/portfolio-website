@@ -106,44 +106,11 @@ body {
 @keyframes spin-slow { to { transform: rotate(360deg); } }
 .animate-spin-slow { animation: spin-slow 14s linear infinite; }
 
-/* custom cursor */
-@media (pointer: fine) {
-  .cursor-dot {
-    position: fixed; top: 0; left: 0;
-    width: 14px; height: 14px; border-radius: 999px;
-    background: #F596A8; border: 1.5px solid #f9fcf4;
-    pointer-events: none; z-index: 200;
-    transform: translate(-50%, -50%);
-    transition: width .3s, height .3s, background .3s;
-  }
-  .cursor-dot.is-hover { width: 72px; height: 72px; background: #f9fcf4; }
-  .cursor-dot .cursor-label {
-    position: absolute; inset: 0;
-    display: flex; align-items: center; justify-content: center;
-    font-family: "Die Grotesk B", sans-serif; font-size: 10px; letter-spacing: .08em;
-    color: #141838; opacity: 0; transition: opacity .2s;
-  }
-  .cursor-dot.is-hover .cursor-label { opacity: 1; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .animate-floaty,
   .animate-spin-slow,
   .grain::after {
     animation: none !important;
-  }
-}
-
-/* Precision cursor sizing override: 12px default -> 64px VIEW state */
-@media (pointer: fine) {
-  .cursor-dot {
-    width: 12px !important;
-    height: 12px !important;
-  }
-  .cursor-dot.is-hover {
-    width: 64px !important;
-    height: 64px !important;
-    background: #f9fcf4 !important;
   }
 }

@@ -32,13 +32,13 @@ function Preloader({ done }: { done: () => void }) {
     tl.fromTo(
       ".pre-letter",
       { yPercent: 110 },
-      { yPercent: 0, duration: 0.6, ease: "power4.out", stagger: 0.05 }
+      { yPercent: 0, duration: 0.55, ease: "power4.out", stagger: 0.05 }
     )
       .to(
         obj,
         {
           v: 100,
-          duration: 0.85,
+          duration: 0.75,
           ease: "power2.inOut",
           onUpdate: () => {
             if (numRef.current) {
@@ -52,13 +52,12 @@ function Preloader({ done }: { done: () => void }) {
       )
       .to(
         ".pre-letter",
-        { yPercent: -110, duration: 0.45, ease: "power3.in", stagger: 0.03 },
+        { yPercent: -110, duration: 0.4, ease: "power3.in", stagger: 0.03 },
         "+=0.05"
       )
-      .to(ref.current, { yPercent: -100, duration: 0.7, ease: "power4.inOut" }, "-=0.15");
+      .to(ref.current, { yPercent: -100, duration: 0.65, ease: "power4.inOut" }, "-=0.12");
 
-    // Safety fallback so preloader can never trap the page
-    const safety = setTimeout(done, 3200);
+    const safety = setTimeout(done, 2800);
     return () => {
       clearTimeout(safety);
       tl.kill();
@@ -94,7 +93,6 @@ function Preloader({ done }: { done: () => void }) {
 
 export default function App() {
   const [loaded, setLoaded] = useState(false);
-  const cursorRef = useRef<HTMLDivElement>(null);
 
   // Lenis smooth scroll synced with GSAP ticker
   useEffect(() => {
@@ -114,33 +112,7 @@ export default function App() {
     };
   }, []);
 
-  // Custom cursor dot (12px -> 64px with "VIEW" over project rows)
-  useEffect(() => {
-    const dot = cursorRef.current;
-    if (!dot || window.matchMedia("(pointer: coarse)").matches) return;
-    const xTo = gsap.quickTo(dot, "x", { duration: 0.22, ease: "power3" });
-    const yTo = gsap.quickTo(dot, "y", { duration: 0.22, ease: "power3" });
-    const move = (e: MouseEvent) => {
-      xTo(e.clientX);
-      yTo(e.clientY);
-    };
-    const over = (e: MouseEvent) => {
-      const t = e.target as HTMLElement;
-      const workRow = t.closest("[data-work-row='true'], article");
-      const interactive = t.closest("a, button");
-      dot.classList.toggle("is-hover", !!(workRow || interactive));
-      const label = dot.querySelector(".cursor-label");
-      if (label) label.textContent = workRow ? "VIEW" : "";
-    };
-    window.addEventListener("mousemove", move);
-    window.addEventListener("mouseover", over);
-    return () => {
-      window.removeEventListener("mousemove", move);
-      window.removeEventListener("mouseover", over);
-    };
-  }, []);
-
-  // Always refresh ScrollTrigger cleanly after preloader exits & fonts load
+  // Refresh ScrollTrigger cleanly after preloader exits & fonts load
   useEffect(() => {
     document.body.style.overflow = loaded ? "" : "hidden";
     if (loaded) {
@@ -155,15 +127,8 @@ export default function App() {
   }, [loaded]);
 
   return (
-    <div className="grain relative min-h-screen bg-[#141838] text-[#f9fcf4] overflow-x-hidden">
+    <div className="grain relative min-h-screen bg-[#141838] text-[#f9fcf4]">
       {!loaded && <Preloader done={() => setLoaded(true)} />}
-      <div
-        ref={cursorRef}
-        className="cursor-dot hidden md:block"
-        style={{ width: 12, height: 12 }}
-      >
-        <span className="cursor-label" />
-      </div>
       <Navbar ready={loaded} />
       <main>
         <Hero ready={loaded} />
