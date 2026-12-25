@@ -1,101 +1,166 @@
-import { motion } from "framer-motion";
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowUpRight } from "lucide-react";
+import { Heart, Cloud, Smiley, Squiggle } from "./Stickers";
 import { personal } from "../data/personal";
 
+gsap.registerPlugin(ScrollTrigger);
+
+const STATS = [
+  { n: "3rd Yr", label: "ECS Student" },
+  { n: "13+", label: "GitHub Repos" },
+  { n: "09", label: "Shipped Projects" },
+  { n: "∞", label: "Curiosity" },
+];
+
 export default function About() {
+  const rootRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>(".about-line").forEach((el, i) => {
+        gsap.fromTo(
+          el,
+          { yPercent: 110 },
+          {
+            yPercent: 0,
+            duration: 0.95,
+            ease: "power4.out",
+            delay: i * 0.08,
+            scrollTrigger: { trigger: el, start: "top 88%" },
+          }
+        );
+      });
+      gsap.fromTo(
+        ".about-photo",
+        { y: 70, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 1.05,
+          ease: "power3.out",
+          scrollTrigger: { trigger: ".about-photo", start: "top 85%" },
+        }
+      );
+      gsap.utils.toArray<HTMLElement>(".about-stat").forEach((el, i) => {
+        gsap.fromTo(
+          el,
+          { y: 36, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.75,
+            ease: "power3.out",
+            delay: i * 0.07,
+            scrollTrigger: { trigger: el, start: "top 92%" },
+          }
+        );
+      });
+      gsap.to(".about-sticker", {
+        y: -70,
+        ease: "none",
+        scrollTrigger: {
+          trigger: rootRef.current,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 0.8,
+        },
+      });
+    }, rootRef);
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
       id="about"
-      className="relative py-20 sm:py-28 px-4 sm:px-8 border-t border-[#6F7BA9]/25"
+      ref={rootRef}
+      className="relative px-4 md:px-8 py-20 md:py-32 bg-[#101230] border-y border-[#615e83] overflow-hidden"
     >
-      <div className="max-w-[1440px] mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left: Asymmetrical Polaroid portrait card */}
-          <motion.div
-            initial={{ opacity: 0, y: 24, rotate: -3 }}
-            whileInView={{ opacity: 1, y: 0, rotate: -2 }}
-            viewport={{ once: true, amount: 0.2 }}
-            whileHover={{ rotate: 1, scale: 1.02 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 flex justify-center lg:justify-start"
-          >
-            <div className="polaroid-card polaroid-peel w-full max-w-[360px] p-4 pb-6 relative">
-              <span
-                className="tape-strip -top-2.5 left-1/2 -translate-x-1/2"
-                style={{ transform: "translateX(-50%) rotate(-4deg)" }}
-              />
-              <div className="aspect-[4/4.2] rounded-xl overflow-hidden bg-[#1D2440]">
-                <img
-                  src={personal.avatar}
-                  alt={personal.name}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="pt-4 px-1 flex items-center justify-between text-xs font-mono text-[#1D2440]/80">
-                <span className="inline-flex items-center gap-1 font-bold">
-                  <MapPin className="w-3.5 h-3.5 text-[#1D2440]" />
-                  {personal.shortLocation}
-                </span>
-                <span>@{personal.username}</span>
-              </div>
-            </div>
-          </motion.div>
+      <Heart className="about-sticker absolute top-12 left-[4%] w-14 animate-floaty pointer-events-none" />
+      <Cloud className="about-sticker absolute top-16 right-[5%] w-32 hidden md:block pointer-events-none" />
+      <Smiley className="about-sticker absolute bottom-16 left-[6%] w-14 hidden md:block pointer-events-none" />
+      <Squiggle className="about-sticker absolute bottom-10 right-[10%] w-44 opacity-50 hidden md:block pointer-events-none" />
 
-          {/* Right: Editorial About copy mirroring "About / This Guy" */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55 }}
-            className="lg:col-span-7"
-          >
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#FF9BB4] mb-3">
-              About · <span className="editorial-italic normal-case text-base tracking-normal text-[#F9FCF4]">this guy</span>
-            </p>
-            <h2 className="wordmark-display text-4xl sm:text-6xl md:text-7xl text-[#F9FCF4] leading-[0.98] mb-8">
-              A curious builder{" "}
-              <span className="editorial-italic text-[#FF9BB4] font-semibold">
-                intrigued by the systems around him.
+      <div className="grid lg:grid-cols-12 gap-10 items-center relative z-10">
+        <div className="lg:col-span-5">
+          <div className="about-photo relative max-w-md mx-auto lg:mx-0">
+            <div className="absolute -inset-2 rounded-[1.25rem] bg-[#F596A8] rotate-2" />
+            <img
+              src={personal.avatar}
+              alt={personal.name}
+              className="relative w-full aspect-[4/4.6] object-cover rounded-[1.25rem] border border-[#615e83] bg-[#141838]"
+            />
+            <div className="absolute -bottom-5 -right-3 md:-right-6 rotate-2 rounded-2xl bg-[#f9fcf4] text-[#141838] px-4 py-3 flex items-center gap-3 border border-[#141838] shadow-xl">
+              <span className="grid place-items-center w-10 h-10 rounded-full bg-[#F596A8] border-2 border-[#141838] font-d font-bold">
+                N
               </span>
-            </h2>
+              <div className="leading-tight">
+                <p className="font-d font-bold">{personal.firstName}</p>
+                <p className="text-xs font-medium text-[#141838]/65">
+                  Builder · Thinker · Doer
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
 
-            <p className="text-base sm:text-lg text-[#F9FCF4]/85 leading-relaxed max-w-2xl mb-6">
-              {personal.bio.long}
+        <div className="lg:col-span-7">
+          <div className="overflow-hidden">
+            <p className="about-line font-b uppercase tracking-[0.25em] text-sm text-[#F596A8]">
+              About
             </p>
+          </div>
+          <div className="overflow-hidden">
+            <h2 className="about-line h2-exact font-d font-bold">This Guy</h2>
+          </div>
 
-            <div className="flex flex-wrap gap-2.5 mb-8">
-              {[
-                "Offline-First B2B Tools",
-                "Next.js + TypeScript",
-                "FastAPI & MongoDB",
-                "Embedded Systems",
-              ].map((pill) => (
-                <span
-                  key={pill}
-                  className="rounded-full bg-[#252D4F] border border-[#6F7BA9]/40 px-4 py-1.5 text-xs sm:text-sm font-semibold text-[#F9FCF4]"
-                >
-                  {pill}
-                </span>
-              ))}
-            </div>
+          <p className="mt-6 big-text font-d font-medium max-w-xl">
+            A curious human <span className="text-[#F596A8]">intrigued</span>{" "}
+            by the systems around him
+          </p>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href={personal.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#F9FCF4] text-[#1D2440] px-6 py-3 text-sm font-bold hover:bg-[#FF9BB4] transition-colors"
+          <div className="mt-6 max-w-xl space-y-4 tag-body text-[#f9fcf4]/80">
+            <p>
+              <span className="font-d font-bold text-[#f9fcf4]">
+                {personal.name}
+              </span>{" "}
+              — a 3rd-year Electronics &amp; Computer Science student and
+              full-stack developer from {personal.shortLocation}. I build
+              resilient, offline-first B2B tools, Next.js apps, FastAPI
+              backends, and hardware-software interfaces.
+            </p>
+            <p>
+              From local retail POS &amp; ledger PWAs to event QR platforms, I
+              like keeping architectures focused and fast from every angle:
+              shopkeeper, customer, and admin.
+            </p>
+          </div>
+
+          <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl">
+            {STATS.map((s) => (
+              <div
+                key={s.label}
+                className="about-stat rounded-2xl border border-[#615e83] bg-[#141838] p-4"
               >
-                Explore GitHub <ArrowUpRight className="w-4 h-4" />
-              </a>
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 rounded-full border border-[#6F7BA9]/50 text-[#F9FCF4] px-6 py-3 text-sm font-bold hover:border-[#FF9BB4] hover:text-[#FF9BB4] transition-colors"
-              >
-                Get in Touch
-              </a>
-            </div>
-          </motion.div>
+                <p className="font-d font-bold text-2xl md:text-3xl text-[#F596A8]">
+                  {s.n}
+                </p>
+                <p className="mt-1 text-xs font-b text-[#f9fcf4]/65">
+                  {s.label}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <a
+            href={personal.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#f9fcf4] text-[#141838] font-b pill-text px-6 py-4 hover:bg-[#F596A8] transition-colors"
+          >
+            Explore GitHub <ArrowUpRight className="w-4 h-4" />
+          </a>
         </div>
       </div>
     </section>

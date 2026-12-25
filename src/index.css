@@ -1,212 +1,136 @@
 @import "tailwindcss";
 
+/* ——— Die Grotesk (exact fonts from trevornoah.com) ——— */
+@font-face {
+  font-family: "Die Grotesk C";
+  src: url("https://cdn.prod.website-files.com/69b574b7e8a1b256fc6f5504/69c3f817fcc0872ba21f238f_die-grotesk-c-regular.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Die Grotesk C";
+  src: url("https://cdn.prod.website-files.com/69b574b7e8a1b256fc6f5504/69c3f817a16ad0020671838c_die-grotesk-c-medium.woff2") format("woff2");
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Die Grotesk C";
+  src: url("https://cdn.prod.website-files.com/69b574b7e8a1b256fc6f5504/69c3f8176db216a511bc1d1c_die-grotesk-c-bold.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Die Grotesk D";
+  src: url("https://cdn.prod.website-files.com/69b574b7e8a1b256fc6f5504/69c3f817a720b0965491c20c_die-grotesk-d-medium.woff2") format("woff2");
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Die Grotesk D";
+  src: url("https://cdn.prod.website-files.com/69b574b7e8a1b256fc6f5504/69c3f817b73018bf7558ce73_die-grotesk-d-bold.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Die Grotesk B";
+  src: url("https://cdn.prod.website-files.com/69b574b7e8a1b256fc6f5504/69c3f817b73018bf7558ce73_die-grotesk-b-bold.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: Georgia, "Times New Roman", serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-night: #141838;
+  --color-deep: #101230;
+  --color-surface: #f9fcf4;
+  --color-pink: #F596A8;
+  --color-heart: #c6313e;
+  --color-pill: #46517b;
+  --color-pill-stroke: #615e83;
+  --color-tint: #edf4f4;
+  --color-muted: #6f7ba9;
+  --font-primary: "Die Grotesk C", sans-serif;
+  --font-secondary: "Die Grotesk D", sans-serif;
+  --font-tertiary: "Die Grotesk B", sans-serif;
 }
 
-:root {
-  --tn-navy: #1d2440;
-  --tn-navy-deep: #151a30;
-  --tn-navy-card: #252d4f;
-  --tn-pink: #ff9bb4;
-  --tn-pink-soft: #ffc2d1;
-  --tn-cream: #f9fcf4;
-  --tn-slate: #6f7ba9;
-  --tn-mint: #8be0b0;
-  --tn-butter: #ffe07d;
-}
-
-html {
-  background-color: var(--tn-navy);
-  color: var(--tn-cream);
-  scroll-behavior: smooth;
-}
+html { background: #141838; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
 
 body {
-  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
-  background-color: var(--tn-navy);
-  color: var(--tn-cream);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  background: #141838;
+  color: #f9fcf4;
+  font-family: "Die Grotesk C", sans-serif;
+  font-size: clamp(1.125rem, 1.0919rem + 0.131752vw, 1.25rem);
+  line-height: 1.4;
   overflow-x: hidden;
-  background-image:
-    radial-gradient(ellipse 70% 50% at 50% -10%, rgba(255, 155, 180, 0.14), transparent 60%),
-    radial-gradient(ellipse 50% 40% at 85% 35%, rgba(111, 123, 169, 0.16), transparent 65%);
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Subtle tactile paper grain */
-body::before {
+::selection { background: #F596A8; color: #141838; }
+::-webkit-scrollbar { width: 0px; }
+* { scrollbar-width: none; }
+
+.font-d { font-family: "Die Grotesk D", sans-serif; }
+.font-b { font-family: "Die Grotesk B", sans-serif; }
+
+/* exact type scale from trevornoah.com */
+.h1-exact { font-size: clamp(10.625rem, 5.99061rem + 18.4453vw, 28.125rem); line-height: 0.9; letter-spacing: -0.02em; }
+.h2-exact { font-size: clamp(2.5rem, 1.07658rem + 5.66535vw, 7.875rem); line-height: 1.1; letter-spacing: -0.02em; }
+.h3-exact { font-size: clamp(2.5rem, 2.00346rem + 1.97628vw, 4.375rem); line-height: 1.15; letter-spacing: -0.01em; }
+.tag-title { font-size: clamp(1.25rem, 1.15069rem + 0.395257vw, 1.625rem); line-height: 1.15; }
+.tag-body { font-size: clamp(1.125rem, 1.0919rem + 0.131752vw, 1.25rem); line-height: 1.7; }
+.big-text { font-size: clamp(1.4375rem, 0.990613rem + 1.77866vw, 3.125rem); line-height: 1.3; }
+.pill-text { font-size: clamp(0.75rem, 0.700346rem + 0.197628vw, 0.9375rem); line-height: 1; }
+
+/* grain */
+.grain::after {
   content: "";
   position: fixed;
-  inset: 0;
+  inset: -50%;
+  width: 200%; height: 200%;
   pointer-events: none;
   z-index: 90;
-  opacity: 0.035;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 8s steps(10) infinite;
+}
+@keyframes grain {
+  0%,100% { transform: translate(0,0); }
+  10% { transform: translate(-5%,-8%); }
+  30% { transform: translate(3%,-12%); }
+  50% { transform: translate(8%,4%); }
+  70% { transform: translate(-8%,8%); }
+  90% { transform: translate(4%,3%); }
 }
 
-/* Selection */
-::selection {
-  background: #ff9bb4;
-  color: #1d2440;
-}
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.animate-marquee { animation: marquee 24s linear infinite; }
 
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #151a30;
-}
-::-webkit-scrollbar-thumb {
-  background: #ff9bb4;
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #ffc2d1;
-}
+@keyframes floaty { 0%,100% { transform: translateY(0) rotate(var(--r,0deg)); } 50% { transform: translateY(-14px) rotate(var(--r,0deg)); } }
+.animate-floaty { animation: floaty 5s ease-in-out infinite; }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.animate-spin-slow { animation: spin-slow 14s linear infinite; }
 
-/* Monumental display wordmark */
-.wordmark-display {
-  font-family: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.048em;
-  line-height: 0.88;
-}
-
-/* Editorial italic accent */
-.editorial-italic {
-  font-family: Georgia, "Times New Roman", serif;
-  font-style: italic;
-  font-weight: 500;
-}
-
-/* Peeling Polaroid collage effect */
-.polaroid-card {
-  position: relative;
-  background: var(--tn-cream);
-  color: var(--tn-navy);
-  border-radius: 14px;
-  box-shadow:
-    0 20px 45px -18px rgba(10, 14, 28, 0.72),
-    0 2px 0 rgba(255, 255, 255, 0.65) inset;
-  transition:
-    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-  transform-style: preserve-3d;
-}
-
-.polaroid-card:hover {
-  box-shadow:
-    0 32px 60px -18px rgba(10, 14, 28, 0.85),
-    0 0 0 2px rgba(255, 155, 180, 0.55);
-}
-
-/* Corner peel curl cue */
-.polaroid-peel::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 0;
-  height: 0;
-  border-style: solid;
-  border-width: 0 0 24px 24px;
-  border-color: transparent transparent #1d2440 transparent;
-  opacity: 0.25;
-  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  border-bottom-right-radius: 14px;
-  pointer-events: none;
-}
-
-.polaroid-peel:hover::after {
-  border-width: 0 0 38px 38px;
-  opacity: 0.42;
-}
-
-/* Torn-paper collage cutout ring */
-.torn-frame {
-  position: relative;
-  background: #f9fcf4;
-  padding: 12px;
-  box-shadow: 0 28px 65px -20px rgba(8, 11, 24, 0.85);
-  clip-path: polygon(
-    2% 4%, 11% 1%, 23% 3%, 36% 0%, 49% 2%, 63% 0%, 76% 3%, 89% 1%, 98% 4%,
-    99% 18%, 97% 34%, 100% 52%, 98% 70%, 99% 87%, 96% 97%,
-    84% 99%, 69% 96%, 54% 100%, 38% 97%, 22% 99%, 7% 96%, 1% 90%,
-    3% 73%, 0% 55%, 2% 38%, 0% 19%
-  );
-}
-
-/* Subtle masking tape strip */
-.tape-strip {
-  position: absolute;
-  width: 68px;
-  height: 20px;
-  background: rgba(255, 155, 180, 0.72);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
-  backdrop-filter: blur(2px);
-  z-index: 10;
-  pointer-events: none;
-}
-
-/* Kinetic marquee */
-@keyframes marquee {
-  0% {
-    transform: translateX(0);
+/* custom cursor */
+@media (pointer: fine) {
+  .cursor-dot {
+    position: fixed; top: 0; left: 0;
+    width: 14px; height: 14px; border-radius: 999px;
+    background: #F596A8; border: 1.5px solid #f9fcf4;
+    pointer-events: none; z-index: 200;
+    transform: translate(-50%, -50%);
+    transition: width .3s, height .3s, background .3s;
   }
-  100% {
-    transform: translateX(-50%);
+  .cursor-dot.is-hover { width: 72px; height: 72px; background: #f9fcf4; }
+  .cursor-dot .cursor-label {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Die Grotesk B", sans-serif; font-size: 10px; letter-spacing: .08em;
+    color: #141838; opacity: 0; transition: opacity .2s;
   }
+  .cursor-dot.is-hover .cursor-label { opacity: 1; }
 }
 
-.animate-marquee {
-  animation: marquee 32s linear infinite;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
-}
-
-/* Gentle float for collage stickers */
-@keyframes float-slow {
-  0%, 100% {
-    transform: translateY(0px) rotate(var(--sticker-rot, 0deg));
-  }
-  50% {
-    transform: translateY(-9px) rotate(calc(var(--sticker-rot, 0deg) + 2deg));
-  }
-}
-
-.sticker-float {
-  animation: float-slow 5.5s ease-in-out infinite;
-}
-
-/* Focus rings */
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
-  outline: 2px solid #ff9bb4;
-  outline-offset: 3px;
-}
-
-/* Accessibility: reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   .animate-marquee,
-  .sticker-float {
+  .animate-floaty,
+  .animate-spin-slow,
+  .grain::after {
     animation: none !important;
-  }
-  .polaroid-card,
-  .polaroid-peel::after {
-    transition: none !important;
   }
 }
