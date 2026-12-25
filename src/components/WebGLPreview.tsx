@@ -18,6 +18,7 @@ const VERT_SRC = `
   }
 `;
 
+// Clean, subtle distortion + whisper-soft RGB split so preview text stays sharp
 const FRAG_SRC = `
   precision mediump float;
   uniform sampler2D u_texture;
@@ -28,19 +29,17 @@ const FRAG_SRC = `
 
   void main() {
     vec2 uv = v_uv;
-    float velMag = clamp(length(u_velocity) * 0.012, 0.0, 0.08);
-    float strength = clamp(u_distortion * 0.032 + velMag, 0.0, 0.1);
+    float velMag = clamp(length(u_velocity) * 0.0009, 0.0, 0.009);
+    float strength = clamp(u_distortion * 0.008 + velMag, 0.0, 0.012);
 
-    // Organic wave distortion that eases out over 0.8s on hover
-    float waveX = sin(uv.y * 14.0 + u_time * 6.5) * strength;
-    float waveY = cos(uv.x * 12.0 + u_time * 5.2) * strength * 0.65;
-    vec2 distorted = clamp(uv + vec2(waveX, waveY), 0.002, 0.998);
+    float waveX = sin(uv.y * 10.0 + u_time * 5.0) * strength;
+    float waveY = cos(uv.x * 8.0 + u_time * 4.0) * strength * 0.5;
+    vec2 distorted = clamp(uv + vec2(waveX, waveY), 0.001, 0.999);
 
-    // RGB chromatic aberration split
-    vec2 shift = vec2(strength * 0.55 + u_velocity.x * 0.0007, u_velocity.y * 0.0005);
-    float r = texture2D(u_texture, clamp(distorted + shift, 0.002, 0.998)).r;
+    vec2 shift = vec2(strength * 0.35 + u_velocity.x * 0.00018, 0.0);
+    float r = texture2D(u_texture, clamp(distorted + shift, 0.001, 0.999)).r;
     float g = texture2D(u_texture, distorted).g;
-    float b = texture2D(u_texture, clamp(distorted - shift, 0.002, 0.998)).b;
+    float b = texture2D(u_texture, clamp(distorted - shift, 0.001, 0.999)).b;
 
     gl_FragColor = vec4(r, g, b, 1.0);
   }
@@ -82,14 +81,12 @@ export default function WebGLPreview({
   activeRef.current = active;
   velRef.current = { x: velocityX, y: velocityY };
 
-  // Pulse distortion on each row hover enter / image swap (eases out over 0.8s)
   useEffect(() => {
     if (hoverStamp > 0) {
-      distortionRef.current = 1.0;
+      distortionRef.current = 0.85;
     }
   }, [hoverStamp]);
 
-  // Initialize WebGL once
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -120,7 +117,6 @@ export default function WebGLPreview({
     }
     gl.useProgram(program);
 
-    // Full-screen quad
     const buf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(
@@ -132,7 +128,6 @@ export default function WebGLPreview({
     gl.enableVertexAttribArray(pos);
     gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
 
-    // Texture setup
     const tex = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
@@ -156,9 +151,8 @@ export default function WebGLPreview({
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
 
-      // Ease distortion smoothly out over ~0.8s
       if (distortionRef.current > 0.001) {
-        distortionRef.current = Math.max(0, distortionRef.current - dt / 0.8);
+        distortionRef.current = Math.max(0, distortionRef.current - dt / 0.55);
       }
 
       if (activeRef.current || distortionRef.current > 0.001) {
@@ -185,7 +179,6 @@ export default function WebGLPreview({
     };
   }, []);
 
-  // Upload texture whenever imageSrc changes
   useEffect(() => {
     if (!imageSrc || fallback) return;
     const gl = glRef.current;
@@ -198,7 +191,7 @@ export default function WebGLPreview({
       try {
         gl.bindTexture(gl.TEXTURE_2D, tex);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-        distortionRef.current = 1.0;
+        distortionRef.current = 0.85;
       } catch {
         setFallback(true);
       }
@@ -212,8 +205,8 @@ export default function WebGLPreview({
       <img
         src={imageSrc}
         alt=""
-        className="w-full h-full object-cover transition-transform duration-700 ease-out"
-        style={{ transform: active ? "scale(1.04)" : "scale(1)" }}
+        className="w-full h-full object-cover transition-transform duration-500 ease-out"
+        style={{ transform: active ? "scale(1.03)" : "scale(1)" }}
       />
     );
   }

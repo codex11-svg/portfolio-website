@@ -14,45 +14,8 @@ export interface WorkItem {
   bg: string;
   live?: string;
   github?: string;
-  isReal?: boolean;
+  isReal: boolean;
 }
-
-const STUDIO_ENTRIES: Array<{
-  client: string;
-  category: string;
-  year: string;
-  description: string;
-  tags: string[];
-  accentA: string;
-  accentB: string;
-  bg: string;
-}> = [
-  { client: "Generous Branding", category: "Identity & Web", year: "2026", description: "Editorial brand system and kinetic showcase for a Paris design house.", tags: ["GSAP", "WebGL", "Identity"], accentA: "#F596A8", accentB: "#FFE07D", bg: "#1B1E3D" },
-  { client: "Nordic Audio Lab", category: "Product Launch", year: "2026", description: "Spatial sound visualizer and tactile configurator for studio monitors.", tags: ["Three.js", "Audio", "React"], accentA: "#8BE0B0", accentB: "#6F7BA9", bg: "#111A2C" },
-  { client: "Atelier Solis", category: "Architecture", year: "2026", description: "Minimal digital monograph featuring smooth Lenis scroll and split grids.", tags: ["Lenis", "TypeScript", "Editorial"], accentA: "#FFE07D", accentB: "#F596A8", bg: "#221C35" },
-  { client: "Kinetix Motion", category: "Creative Studio", year: "2026", description: "Interactive showreel engine with velocity-reactive shader transitions.", tags: ["WebGL", "Shaders", "Vite"], accentA: "#C5D1FF", accentB: "#F596A8", bg: "#141838" },
-  { client: "Monolith Type", category: "Type Foundry", year: "2025", description: "Variable font tester and editorial specimen archive for brutalist grotesks.", tags: ["Typography", "React", "Canvas"], accentA: "#F9FCF4", accentB: "#F596A8", bg: "#18182E" },
-  { client: "Verve Mobility", category: "Automotive", year: "2025", description: "Electric urban scooter launch site with scroll-linked exploded hardware views.", tags: ["GSAP", "ScrollTrigger", "Tailwind"], accentA: "#8BE0B0", accentB: "#C5D1FF", bg: "#0F1E28" },
-  { client: "Saffron Table", category: "Hospitality", year: "2025", description: "Warm editorial dining site with interactive tasting menu transitions.", tags: ["Next.js", "Motion", "CMS"], accentA: "#FFE07D", accentB: "#C6313E", bg: "#261622" },
-  { client: "Helios Solar", category: "Clean Tech", year: "2025", description: "Real-time residential solar telemetry portal built for low-bandwidth access.", tags: ["React", "PWA", "Charts"], accentA: "#FFE07D", accentB: "#8BE0B0", bg: "#14202B" },
-  { client: "Orbit Analytics", category: "SaaS Platform", year: "2025", description: "Keyboard-first analytics command center with instant offline caching.", tags: ["TypeScript", "Tailwind", "API"], accentA: "#C5D1FF", accentB: "#8BE0B0", bg: "#131730" },
-  { client: "Forma Ceramics", category: "E-Commerce", year: "2025", description: "Slow-commerce pottery gallery with tactile hover zooms and minimal checkout.", tags: ["Vite", "GSAP", "Commerce"], accentA: "#F596A8", accentB: "#F9FCF4", bg: "#241D2E" },
-  { client: "Pulse Radio", category: "Media & Audio", year: "2025", description: "Independent web radio platform with continuous playback and waveform shaders.", tags: ["WebAudio", "React", "WebGL"], accentA: "#F596A8", accentB: "#C6313E", bg: "#1B1228" },
-  { client: "Vector Foundry", category: "Design System", year: "2025", description: "Multi-brand token documentation and live component sandbox for product teams.", tags: ["Tokens", "React", "Radix"], accentA: "#C5D1FF", accentB: "#F9FCF4", bg: "#141A36" },
-  { client: "Konkan Roasters", category: "Brand & Web", year: "2025", description: "Single-origin coffee story site celebrating growers along the Konkan coast.", tags: ["Editorial", "GSAP", "Tailwind"], accentA: "#FFE07D", accentB: "#F596A8", bg: "#221820" },
-  { client: "Lumen Gallery", category: "Culture", year: "2025", description: "Digital exhibition archive showcasing generative light art installations.", tags: ["WebGL", "Shaders", "Lenis"], accentA: "#8BE0B0", accentB: "#F596A8", bg: "#11162A" },
-  { client: "Drift Weather", category: "Mobile Web", year: "2024", description: "Hyper-minimal atmospheric forecast web app driven by fluid gradient shaders.", tags: ["PWA", "Canvas", "TypeScript"], accentA: "#C5D1FF", accentB: "#6F7BA9", bg: "#10182E" },
-  { client: "Civic Grid", category: "Civic Tech", year: "2024", description: "Open-data map visualizing public transit reliability across regional routes.", tags: ["React", "Maps", "FastAPI"], accentA: "#8BE0B0", accentB: "#FFE07D", bg: "#13212A" },
-  { client: "Paper & Ink", category: "Publishing", year: "2024", description: "Long-form digital journal with chaptered typography and smooth scroll reading.", tags: ["Editorial", "Lenis", "MDX"], accentA: "#F9FCF4", accentB: "#FFE07D", bg: "#1C1E33" },
-  { client: "Arc Robotics", category: "Hardware UI", year: "2024", description: "Browser-based actuator diagnostic console and live sensor dashboard.", tags: ["WebSerial", "React", "TS"], accentA: "#FFE07D", accentB: "#C5D1FF", bg: "#14192E" },
-  { client: "Chroma Synth", category: "Creative Tool", year: "2024", description: "Playful browser synthesizer pairing rotary UI knobs with reactive color waves.", tags: ["WebAudio", "Canvas", "React"], accentA: "#F596A8", accentB: "#8BE0B0", bg: "#1C1430" },
-  { client: "Strata Cloud", category: "DevTools", year: "2024", description: "Deployment status board and log inspector with ultra-fast virtualized tables.", tags: ["Next.js", "TypeScript", "API"], accentA: "#C5D1FF", accentB: "#F596A8", bg: "#12162C" },
-  { client: "Breeze Transit", category: "Mobility", year: "2024", description: "Commuter pass wallet and live bus arrival tracker designed for one-hand use.", tags: ["PWA", "Firebase", "Tailwind"], accentA: "#8BE0B0", accentB: "#F9FCF4", bg: "#10202A" },
-  { client: "Marrow Press", category: "Bookstore", year: "2024", description: "Independent art bookshop featuring stacked spine hovers and curated drops.", tags: ["GSAP", "React", "Commerce"], accentA: "#C6313E", accentB: "#F596A8", bg: "#201420" },
-  { client: "Tactile UI Kit", category: "Open Source", year: "2024", description: "Accessible headless React primitives tuned for physical spring micro-interactions.", tags: ["Open Source", "TS", "Aria"], accentA: "#FFE07D", accentB: "#F9FCF4", bg: "#161B34" },
-  { client: "Echo Journal", category: "Productivity", year: "2024", description: "Offline-first daily markdown notebook with local encryption and instant search.", tags: ["PWA", "IndexedDB", "React"], accentA: "#C5D1FF", accentB: "#8BE0B0", bg: "#151A30" },
-  { client: "Meridian Watch", category: "Luxury Web", year: "2024", description: "High-contrast horology showcase with macro dial reveals and smooth parallax.", tags: ["GSAP", "ScrollTrigger", "WebGL"], accentA: "#F596A8", accentB: "#FFE07D", bg: "#181528" },
-];
 
 const REAL_PALETTES = [
   { accentA: "#FFE07D", accentB: "#F596A8", bg: "#181C3A" },
@@ -68,58 +31,103 @@ const REAL_PALETTES = [
 
 const CODE_PREFIXES = ["3vva", "9kqx", "4nmd", "7rpl", "2wst", "8hyz", "5bck", "6fgt"];
 
-function makeCode(idx: number, total: number): string {
+export function makeCode(idx: number, total: number): string {
   const prefix = CODE_PREFIXES[idx % CODE_PREFIXES.length];
-  const num = String(idx + 1).padStart(4, "0");
-  return `#${prefix}-${num}/${total}`;
+  const num = String(idx + 1).padStart(2, "0");
+  return `#${prefix}-${num}/${String(total).padStart(2, "0")}`;
 }
 
-const combinedRaw: WorkItem[] = [
-  ...realProjects.map((p, i) => {
-    const pal = REAL_PALETTES[i % REAL_PALETTES.length];
-    return {
-      id: p.id,
-      index: i + 1,
-      client: p.title,
-      code: makeCode(i, realProjects.length + STUDIO_ENTRIES.length),
-      category: p.eyebrow || p.category,
-      year: p.year,
-      description: p.longDescription || p.description,
-      tags: p.tags,
+// Verified real work from Nihal Mujawar (@codex11-svg)
+export const wodniackProjects: WorkItem[] = realProjects.map((p, i) => {
+  const pal = REAL_PALETTES[i % REAL_PALETTES.length];
+  const isOmni = p.id === "omnishelf";
+  return {
+    id: p.id,
+    index: i + 1,
+    client: p.title,
+    code: makeCode(i, realProjects.length),
+    category: p.eyebrow || p.category,
+    year: p.year,
+    description: isOmni
+      ? "Multi-portal Next.js SaaS featuring Firebase identity & RBAC, store onboarding, clearance marketplace, consumer cart, barcode scanner with label OCR parsing, PostgreSQL data layer, Supabase Storage uploads, and admin alerts."
+      : p.longDescription || p.description,
+    tags: isOmni
+      ? ["Next.js", "PostgreSQL", "Firebase", "OCR", "Supabase"]
+      : p.tags,
+    accentA: pal.accentA,
+    accentB: pal.accentB,
+    bg: pal.bg,
+    live: p.live,
+    github: p.github,
+    isReal: true,
+  };
+});
+
+export interface GitHubRepoSummary {
+  id: number;
+  name: string;
+  description: string | null;
+  html_url: string;
+  homepage: string | null;
+  language: string | null;
+  pushed_at: string;
+  fork: boolean;
+}
+
+/**
+ * Merges live public repos from github.com/codex11-svg with our verified base list
+ * without duplicating repos already showcased.
+ */
+export function mergeGitHubRepos(repos: GitHubRepoSummary[]): WorkItem[] {
+  const seen = new Set<string>();
+  for (const item of wodniackProjects) {
+    seen.add(item.client.toLowerCase().replace(/[^a-z0-9]/g, ""));
+    if (item.github) {
+      const slug = item.github.split("/").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "");
+      if (slug && slug !== "codex11svg") seen.add(slug);
+    }
+  }
+
+  const extras: WorkItem[] = [];
+  for (const repo of repos) {
+    if (repo.fork) continue;
+    const norm = repo.name.toLowerCase().replace(/[^a-z0-9]/g, "");
+    if (seen.has(norm)) continue;
+    seen.add(norm);
+
+    const idx = wodniackProjects.length + extras.length;
+    const pal = REAL_PALETTES[idx % REAL_PALETTES.length];
+    extras.push({
+      id: `gh-${repo.id}`,
+      index: idx + 1,
+      client: repo.name.replace(/[-_]+/g, " "),
+      code: "",
+      category: repo.language || "GitHub Repo",
+      year: repo.pushed_at ? repo.pushed_at.slice(0, 4) : "2026",
+      description:
+        repo.description || `Public repository by @codex11-svg built with ${repo.language || "open-source tools"}.`,
+      tags: [repo.language || "Code", "GitHub"],
       accentA: pal.accentA,
       accentB: pal.accentB,
       bg: pal.bg,
-      live: p.live,
-      github: p.github,
+      live: repo.homepage || undefined,
+      github: repo.html_url,
       isReal: true,
-    };
-  }),
-  ...STUDIO_ENTRIES.map((s, i) => {
-    const globalIdx = realProjects.length + i;
-    return {
-      id: `studio-${i + 1}`,
-      index: globalIdx + 1,
-      client: s.client,
-      code: makeCode(globalIdx, realProjects.length + STUDIO_ENTRIES.length),
-      category: s.category,
-      year: s.year,
-      description: s.description,
-      tags: s.tags,
-      accentA: s.accentA,
-      accentB: s.accentB,
-      bg: s.bg,
-      isReal: false,
-    };
-  }),
-];
+    });
+  }
 
-export const wodniackProjects: WorkItem[] = combinedRaw;
+  const all = [...wodniackProjects, ...extras];
+  return all.map((item, i) => ({
+    ...item,
+    index: i + 1,
+    code: makeCode(i, all.length),
+  }));
+}
 
 const imageCache = new Map<string, string>();
 
 /**
- * Generates a crisp, unique, 100% CORS-safe 4:3 editorial poster image as a data URL
- * so WebGL texImage2D displacement + RGB-split shaders work instantly with zero errors.
+ * Generates a crisp, minimalist, CORS-safe 4:3 poster card for WebGL preview.
  */
 export function getProjectImage(item: WorkItem): string {
   const cached = imageCache.get(item.id);
@@ -133,105 +141,80 @@ export function getProjectImage(item: WorkItem): string {
   const ctx = canvas.getContext("2d");
   if (!ctx) return "";
 
-  // Base dark gradient
+  // Clean midnight gradient
   const baseGrad = ctx.createLinearGradient(0, 0, w, h);
   baseGrad.addColorStop(0, item.bg);
-  baseGrad.addColorStop(1, "#0B0E20");
+  baseGrad.addColorStop(1, "#0E1226");
   ctx.fillStyle = baseGrad;
   ctx.fillRect(0, 0, w, h);
 
-  // Subtle architectural grid
-  ctx.strokeStyle = "rgba(249,252,244,0.06)";
+  // Subtle ambient glow
+  const glow = ctx.createRadialGradient(w * 0.72, h * 0.3, 10, w * 0.72, h * 0.3, 260);
+  glow.addColorStop(0, `${item.accentA}55`);
+  glow.addColorStop(1, "transparent");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  // Subtle crisp grid lines
+  ctx.strokeStyle = "rgba(249,252,244,0.05)";
   ctx.lineWidth = 1;
-  for (let x = 0; x <= w; x += 64) {
+  for (let x = 0; x <= w; x += 80) {
     ctx.beginPath();
     ctx.moveTo(x, 0);
     ctx.lineTo(x, h);
     ctx.stroke();
   }
-  for (let y = 0; y <= h; y += 64) {
+  for (let y = 0; y <= h; y += 80) {
     ctx.beginPath();
     ctx.moveTo(0, y);
     ctx.lineTo(w, y);
     ctx.stroke();
   }
 
-  // Expressive geometric focal shapes (seeded by index)
-  const seed = item.index * 1.618;
-  const cx1 = w * (0.25 + (Math.sin(seed) * 0.5 + 0.5) * 0.55);
-  const cy1 = h * (0.25 + (Math.cos(seed * 1.3) * 0.5 + 0.5) * 0.5);
-
-  const glow1 = ctx.createRadialGradient(cx1, cy1, 10, cx1, cy1, 220);
-  glow1.addColorStop(0, item.accentA);
-  glow1.addColorStop(0.55, `${item.accentA}55`);
-  glow1.addColorStop(1, "transparent");
-  ctx.fillStyle = glow1;
+  // Minimal geometric accent ring
+  ctx.strokeStyle = `${item.accentA}66`;
+  ctx.lineWidth = 1.5;
   ctx.beginPath();
-  ctx.arc(cx1, cy1, 220, 0, Math.PI * 2);
-  ctx.fill();
-
-  const cx2 = w - cx1 * 0.7;
-  const cy2 = h - cy1 * 0.7;
-  const glow2 = ctx.createRadialGradient(cx2, cy2, 10, cx2, cy2, 180);
-  glow2.addColorStop(0, `${item.accentB}CC`);
-  glow2.addColorStop(1, "transparent");
-  ctx.fillStyle = glow2;
-  ctx.beginPath();
-  ctx.arc(cx2, cy2, 180, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Sharp vector ring accent
-  ctx.strokeStyle = `${item.accentA}99`;
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.arc(w * 0.5, h * 0.48, 95 + (item.index % 4) * 18, 0, Math.PI * 2);
+  ctx.arc(w * 0.72, h * 0.36, 92, 0, Math.PI * 2);
   ctx.stroke();
 
-  // Editorial diagonal bar
-  ctx.save();
-  ctx.translate(w * 0.5, h * 0.5);
-  ctx.rotate(((item.index % 5) - 2) * 0.14);
-  ctx.fillStyle = "rgba(249,252,244,0.08)";
-  ctx.fillRect(-380, -32, 760, 64);
-  ctx.restore();
-
-  // Top metadata
-  ctx.fillStyle = "#F9FCF4";
-  ctx.font = "600 16px monospace";
-  ctx.fillText(item.code, 34, 46);
+  // Top code & category
+  ctx.fillStyle = "rgba(249,252,244,0.75)";
+  ctx.font = "600 15px monospace";
+  ctx.fillText(item.code, 36, 48);
 
   ctx.fillStyle = item.accentA;
-  ctx.font = "700 14px sans-serif";
-  ctx.fillText(item.category.toUpperCase(), 34, 72);
+  ctx.font = "700 13px sans-serif";
+  ctx.fillText(item.category.toUpperCase(), 36, 74);
 
-  // Oversized index number watermark
-  ctx.fillStyle = "rgba(249,252,244,0.14)";
-  ctx.font = "700 180px sans-serif";
-  ctx.fillText(String(item.index).padStart(2, "0"), w - 230, h - 42);
+  // Subtle oversized index
+  ctx.fillStyle = "rgba(249,252,244,0.09)";
+  ctx.font = "700 160px sans-serif";
+  ctx.fillText(String(item.index).padStart(2, "0"), w - 210, h - 46);
 
-  // Primary project title
+  // Clean project title
   ctx.fillStyle = "#F9FCF4";
-  ctx.font = "700 50px sans-serif";
+  ctx.font = "700 44px sans-serif";
   const words = item.client.split(" ");
   let line1 = "";
   let line2 = "";
   for (const word of words) {
-    if ((line1 + " " + word).trim().length <= 14) {
+    if ((line1 + " " + word).trim().length <= 15) {
       line1 = (line1 + " " + word).trim();
     } else {
       line2 = (line2 + " " + word).trim();
     }
   }
-  ctx.fillText(line1, 34, h - (line2 ? 104 : 58));
+  ctx.fillText(line1, 36, h - (line2 ? 104 : 60));
   if (line2) {
-    ctx.fillText(line2, 34, h - 50);
+    ctx.fillText(line2, 36, h - 54);
   }
 
-  // Bottom bar pill
+  // Bottom accent rule
   ctx.fillStyle = item.accentA;
-  ctx.fillRect(34, h - 26, 72, 4);
+  ctx.fillRect(36, h - 30, 56, 4);
 
-  const url = canvas.toDataURL("image/jpeg", 0.9);
+  const url = canvas.toDataURL("image/jpeg", 0.92);
   imageCache.set(item.id, url);
   return url;
 }

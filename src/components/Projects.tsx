@@ -13,6 +13,8 @@ import {
 gsap.registerPlugin(ScrollTrigger);
 
 const HEADER_LETTERS = ["W", "O", "R", "K"];
+const PREVIEW_W = 300;
+const PREVIEW_H = 225;
 
 export default function Projects() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -53,15 +55,14 @@ export default function Projects() {
   useEffect(() => {
     const el = previewRef.current;
     if (!el || isMobile) return;
-    quickXRef.current = gsap.quickTo(el, "x", { duration: 0.6, ease: "power3" });
-    quickYRef.current = gsap.quickTo(el, "y", { duration: 0.6, ease: "power3" });
+    quickXRef.current = gsap.quickTo(el, "x", { duration: 0.45, ease: "power3.out" });
+    quickYRef.current = gsap.quickTo(el, "y", { duration: 0.45, ease: "power3.out" });
     quickRotRef.current = gsap.quickTo(el, "rotation", {
-      duration: 0.45,
+      duration: 0.4,
       ease: "power3.out",
     });
   }, [isMobile]);
 
-  // Hide preview cleanly if the user scrolls while hovering
   useEffect(() => {
     if (isMobile) return;
     const hideOnScroll = () => {
@@ -69,9 +70,9 @@ export default function Projects() {
       setHoveredId(null);
       if (previewRef.current) {
         gsap.to(previewRef.current, {
-          scale: 0.85,
+          scale: 0.88,
           opacity: 0,
-          duration: 0.25,
+          duration: 0.2,
           ease: "power2.out",
         });
       }
@@ -80,7 +81,6 @@ export default function Projects() {
     return () => window.removeEventListener("scroll", hideOnScroll);
   }, [hoveredId, isMobile]);
 
-  // Scroll reveals: safe once:true + clearProps so nothing stays stuck invisible
   useEffect(() => {
     const root = sectionRef.current;
     if (!root) return;
@@ -110,11 +110,11 @@ export default function Projects() {
         onEnter: (batch) => {
           gsap.fromTo(
             batch,
-            { y: 36, opacity: 0 },
+            { y: 32, opacity: 0 },
             {
               y: 0,
               opacity: 1,
-              duration: 0.6,
+              duration: 0.55,
               stagger: 0.05,
               ease: "power3.out",
               clearProps: "transform,opacity",
@@ -128,7 +128,7 @@ export default function Projects() {
                 { scaleX: 0 },
                 {
                   scaleX: 1,
-                  duration: 0.7,
+                  duration: 0.65,
                   ease: "power3.out",
                   transformOrigin: "left center",
                   clearProps: "transform",
@@ -143,6 +143,16 @@ export default function Projects() {
     return () => ctx.revert();
   }, []);
 
+  const computeClampedPos = (clientX: number, clientY: number) => {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    // Keep preview cleanly away from the right-hand code column AND inside viewport
+    const maxRightX = vw - PREVIEW_W - 220;
+    const x = Math.max(24, Math.min(maxRightX, clientX - PREVIEW_W / 2));
+    const y = Math.max(80, Math.min(vh - PREVIEW_H - 24, clientY - PREVIEW_H - 18));
+    return { x, y };
+  };
+
   const handleListMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (isMobile) return;
     const now = performance.now();
@@ -151,10 +161,10 @@ export default function Projects() {
     const vy = ((e.clientY - lastPosRef.current.y) / dt) * 16;
     lastPosRef.current = { x: e.clientX, y: e.clientY, t: now };
 
-    const clampedRot = Math.max(-10, Math.min(10, vx * 0.35));
-    // Offset slightly right of the cursor so row text stays legible
-    quickXRef.current?.(e.clientX + 28);
-    quickYRef.current?.(e.clientY - 140);
+    const { x, y } = computeClampedPos(e.clientX, e.clientY);
+    const clampedRot = Math.max(-5, Math.min(5, vx * 0.2));
+    quickXRef.current?.(x);
+    quickYRef.current?.(y);
     quickRotRef.current?.(clampedRot);
     setVelocity({ x: vx, y: vy });
   };
@@ -169,12 +179,13 @@ export default function Projects() {
     lastPosRef.current = { x: e.clientX, y: e.clientY, t: performance.now() };
     const el = previewRef.current;
     if (el) {
+      const { x, y } = computeClampedPos(e.clientX, e.clientY);
       gsap.killTweensOf(el, "scale,opacity");
-      gsap.set(el, { x: e.clientX + 28, y: e.clientY - 140 });
+      gsap.set(el, { x, y });
       gsap.to(el, {
         scale: 1,
         opacity: 1,
-        duration: 0.45,
+        duration: 0.35,
         ease: "power3.out",
       });
     }
@@ -187,9 +198,9 @@ export default function Projects() {
     if (el) {
       gsap.killTweensOf(el, "scale,opacity");
       gsap.to(el, {
-        scale: 0.85,
+        scale: 0.88,
         opacity: 0,
-        duration: 0.35,
+        duration: 0.25,
         ease: "power3.out",
       });
     }
@@ -201,7 +212,7 @@ export default function Projects() {
       ref={sectionRef}
       className="relative px-4 md:px-10 py-20 md:py-28 bg-[#141838] text-[#f9fcf4]"
     >
-      {/* Spaced wodniack.dev W O R K + (34) header */}
+      {/* Spaced wodniack.dev W O R K + real project count header */}
       <div className="wodniack-header flex items-baseline justify-between gap-4 mb-10 md:mb-14 pb-6 border-b border-white/20">
         <h2
           className="font-d font-bold tracking-[0.14em] leading-none flex items-baseline overflow-hidden"
@@ -223,12 +234,17 @@ export default function Projects() {
         </span>
       </div>
 
-      {/* Desktop floating WebGL preview (offset right of native cursor, zero pointer blocking) */}
+      {/* Crisp floating WebGL preview (positioned above & away from right-hand codes) */}
       {!isMobile && (
         <div
           ref={previewRef}
-          className="fixed top-0 left-0 z-30 pointer-events-none w-[380px] aspect-[4/3] rounded-[12px] overflow-hidden shadow-2xl border border-white/20 bg-[#101230]"
-          style={{ opacity: 0, transform: "scale(0.85)" }}
+          className="fixed top-0 left-0 z-30 pointer-events-none rounded-[12px] overflow-hidden shadow-2xl border border-white/25 bg-[#101230]"
+          style={{
+            width: PREVIEW_W,
+            height: PREVIEW_H,
+            opacity: 0,
+            transform: "scale(0.88)",
+          }}
         >
           <WebGLPreview
             imageSrc={activeSrc}
@@ -240,7 +256,7 @@ export default function Projects() {
         </div>
       )}
 
-      {/* Vertical numbered project rows */}
+      {/* Vertical numbered project rows (real work only) */}
       <div
         onMouseMove={handleListMouseMove}
         onMouseLeave={handleListLeave}
@@ -252,15 +268,15 @@ export default function Projects() {
               type="button"
               onMouseEnter={(e) => handleRowEnter(item, e)}
               onClick={() => setSelected(item)}
-              className="group relative w-full min-h-[78px] md:min-h-[96px] py-4 md:py-5 px-2 md:px-4 flex items-center justify-between gap-4 text-left overflow-hidden cursor-pointer"
+              className="group relative w-full min-h-[78px] md:min-h-[96px] py-4 md:py-5 px-2 md:px-4 flex items-center justify-between gap-6 text-left overflow-hidden cursor-pointer"
             >
               {/* Bottom-up sweep fill */}
               <span
-                className="pointer-events-none absolute inset-0 bg-[#f9fcf4] origin-bottom scale-y-0 group-hover:scale-y-100 transition-transform duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                className="pointer-events-none absolute inset-0 bg-[#f9fcf4] origin-bottom scale-y-0 group-hover:scale-y-100 transition-transform duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
                 aria-hidden="true"
               />
 
-              {/* LEFT: Mobile static thumbnail + rolling duplicate client name */}
+              {/* LEFT: Mobile static thumbnail + rolling duplicate project name */}
               <div className="relative z-10 flex items-center gap-4 min-w-0">
                 {isMobile && thumbnails[item.id] && (
                   <img
@@ -275,11 +291,11 @@ export default function Projects() {
                   className="relative inline-flex flex-col overflow-hidden h-[1.15em] leading-[1.15] font-d font-medium tracking-[-0.02em]"
                   style={{ fontSize: "clamp(1.6rem, 3.8vw, 3.4rem)" }}
                 >
-                  <span className="block text-[#f9fcf4] transition-transform duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full whitespace-nowrap">
+                  <span className="block text-[#f9fcf4] transition-transform duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full whitespace-nowrap">
                     {item.client}
                   </span>
                   <span
-                    className="block text-[#141838] transition-transform duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full whitespace-nowrap"
+                    className="block text-[#141838] transition-transform duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full whitespace-nowrap"
                     aria-hidden="true"
                   >
                     {item.client}
@@ -287,8 +303,8 @@ export default function Projects() {
                 </span>
               </div>
 
-              {/* RIGHT: monospace code + clean arrow */}
-              <div className="relative z-10 flex items-center gap-4 shrink-0">
+              {/* RIGHT: monospace code + arrow (always readable above preview layer) */}
+              <div className="relative z-40 flex items-center gap-4 shrink-0 pl-4">
                 <span className="hidden sm:inline-block font-mono text-xs md:text-sm tracking-tight text-[#f9fcf4]/60 group-hover:text-[#141838] transition-colors duration-300">
                   {item.code}
                 </span>
