@@ -26,7 +26,15 @@ export default function Navbar({ ready = true }: { ready?: boolean }) {
   }, [ready]);
 
   useEffect(() => {
-    if (open && overlayRef.current) {
+    if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+
+    if (overlayRef.current) {
       gsap.fromTo(
         overlayRef.current,
         { clipPath: "inset(0 0 100% 0)" },
@@ -38,6 +46,11 @@ export default function Navbar({ ready = true }: { ready?: boolean }) {
         { y: 0, opacity: 1, duration: 0.65, ease: "power3.out", stagger: 0.06, delay: 0.22 }
       );
     }
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [open]);
 
   const go = (href: string) => {
@@ -49,7 +62,7 @@ export default function Navbar({ ready = true }: { ready?: boolean }) {
     <>
       <div
         ref={barRef}
-        className="fixed top-0 left-0 right-0 z-50 px-4 md:px-8 py-4 flex items-start justify-between pointer-events-none"
+        className="safe-top fixed top-0 left-0 right-0 z-50 px-4 md:px-8 pb-4 flex items-start justify-between pointer-events-none"
       >
         <button
           type="button"

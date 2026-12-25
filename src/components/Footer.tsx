@@ -73,7 +73,7 @@ export default function Footer() {
     <footer
       id="contact"
       ref={rootRef}
-      className="relative px-4 md:px-8 pt-20 md:pt-28 pb-8 bg-[#101230] border-t border-[#615e83] overflow-hidden"
+      className="safe-bottom relative px-4 md:px-8 pt-20 md:pt-28 bg-[#101230] border-t border-[#615e83] overflow-hidden"
     >
       <Heart className="absolute top-16 left-[5%] w-12 animate-floaty pointer-events-none" />
       <Sparkle className="absolute top-24 right-[8%] w-10 animate-floaty pointer-events-none" />

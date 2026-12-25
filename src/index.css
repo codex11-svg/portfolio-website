@@ -47,26 +47,31 @@
   --font-tertiary: "Die Grotesk B", sans-serif;
 }
 
-html { background: #141838; }
+html { background: #141838; color-scheme: dark; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 
 body {
   background: #141838;
   color: #f9fcf4;
-  font-family: "Die Grotesk C", sans-serif;
+  font-family: "Die Grotesk C", "Space Grotesk", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: clamp(1.125rem, 1.0919rem + 0.131752vw, 1.25rem);
   line-height: 1.4;
-  overflow-x: hidden;
+  overflow-x: clip;
+  overscroll-behavior-y: none;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection { background: #F596A8; color: #141838; }
-::-webkit-scrollbar { width: 0px; }
-* { scrollbar-width: none; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #101230; }
+::-webkit-scrollbar-thumb { background: rgba(245, 150, 168, 0.4); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #F596A8; }
+* { scrollbar-width: thin; scrollbar-color: rgba(245, 150, 168, 0.4) #101230; }
 
-.font-d { font-family: "Die Grotesk D", sans-serif; }
-.font-b { font-family: "Die Grotesk B", sans-serif; }
+.font-d { font-family: "Die Grotesk D", "Space Grotesk", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.font-b { font-family: "Die Grotesk B", "Space Grotesk", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
 
 /* exact type scale from trevornoah.com */
 .h1-exact { font-size: clamp(10.625rem, 5.99061rem + 18.4453vw, 28.125rem); line-height: 0.9; letter-spacing: -0.02em; }
@@ -113,4 +118,23 @@ body {
   .grain::after {
     animation: none !important;
   }
+}
+
+/* Cross-device touch & keyboard focus polish */
+button, a {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #F596A8;
+  outline-offset: 3px;
+}
+
+.safe-top {
+  padding-top: max(1rem, env(safe-area-inset-top));
+}
+.safe-bottom {
+  padding-bottom: max(2rem, env(safe-area-inset-bottom));
 }

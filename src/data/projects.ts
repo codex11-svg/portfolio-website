@@ -1,7 +1,9 @@
 export interface Project {
   id: string;
+  index: number;
   title: string;
   eyebrow: string;
+  code: string;
   description: string;
   longDescription: string;
   category: "Full Stack" | "Backend" | "Frontend" | "Systems";
@@ -11,12 +13,20 @@ export interface Project {
   featured?: boolean;
   isLatest?: boolean;
   accent: string;
-  tilt: number;
+  accentB: string;
+  bg: string;
   year: string;
   highlights?: string[];
 }
 
-export const projects: Project[] = [
+const CODE_PREFIXES = ["3vva", "9kqx", "4nmd", "7rpl", "2wst", "8hyz", "5bck", "6fgt"];
+
+function makeCode(idx: number, total: number): string {
+  const prefix = CODE_PREFIXES[idx % CODE_PREFIXES.length];
+  return `#${prefix}-${String(idx + 1).padStart(2, "0")}/${String(total).padStart(2, "0")}`;
+}
+
+const RAW_PROJECTS: Array<Omit<Project, "index" | "code">> = [
   {
     id: "engineer-mode-2",
     title: "Engineer Mode 2.0",
@@ -32,7 +42,8 @@ export const projects: Project[] = [
     featured: true,
     isLatest: true,
     accent: "#FFE07D",
-    tilt: -2.2,
+    accentB: "#F596A8",
+    bg: "#181C3A",
     year: "2026",
     highlights: [
       "Lenis smooth scroll + sequenced motion",
@@ -53,8 +64,9 @@ export const projects: Project[] = [
     github: "https://github.com/codex11-svg",
     live: "https://offline-first-pos-architecture.vercel.app/",
     featured: true,
-    accent: "#FF9BB4",
-    tilt: 1.8,
+    accent: "#F596A8",
+    accentB: "#C6313E",
+    bg: "#20162E",
     year: "2026",
     highlights: [
       "Resilient offline-first local billing",
@@ -67,20 +79,21 @@ export const projects: Project[] = [
     title: "OmniShelf",
     eyebrow: "Multi-Portal SaaS",
     description:
-      "Multi-portal Next.js SaaS with dedicated Admin, Vendor, and Consumer views, barcode scanning, and offline PWA support.",
+      "Multi-portal Next.js SaaS with Firebase RBAC, store onboarding, clearance marketplace, barcode/OCR scanning, PostgreSQL, and Supabase Storage.",
     longDescription:
-      "Architected and refactored a unified multi-portal retail platform linking inventory management, vendor replenishment, and consumer browsing with offline-ready PWA caching and barcode workflows.",
+      "Multi-portal Next.js SaaS featuring Firebase identity & RBAC, store onboarding, clearance marketplace, consumer cart, barcode scanner with label OCR parsing, PostgreSQL data layer, Supabase Storage uploads, and admin alerts.",
     category: "Full Stack",
-    tags: ["Next.js", "TypeScript", "PWA", "Tailwind"],
+    tags: ["Next.js", "PostgreSQL", "Firebase", "OCR", "Supabase"],
     github: "https://github.com/codex11-svg",
     featured: true,
     accent: "#8BE0B0",
-    tilt: -1.4,
+    accentB: "#C5D1FF",
+    bg: "#10202C",
     year: "2026",
     highlights: [
       "Admin, Vendor & Consumer portals",
-      "Barcode inventory workflow",
-      "Offline PWA architecture",
+      "Barcode scanner + label OCR parser",
+      "PostgreSQL & Supabase Storage",
     ],
   },
   {
@@ -97,7 +110,8 @@ export const projects: Project[] = [
     live: "https://ecs-management.vercel.app",
     featured: true,
     accent: "#C5D1FF",
-    tilt: 2.1,
+    accentB: "#F596A8",
+    bg: "#141838",
     year: "2025",
     highlights: [
       "Department & coordinator mapping",
@@ -116,8 +130,9 @@ export const projects: Project[] = [
     category: "Full Stack",
     tags: ["React", "Tailwind", "Firebase", "Firestore"],
     github: "https://github.com/codex11-svg",
-    accent: "#FF9BB4",
-    tilt: -1.9,
+    accent: "#F596A8",
+    accentB: "#FFE07D",
+    bg: "#1F1730",
     year: "2025",
     highlights: [
       "Real-time Firestore sync",
@@ -137,7 +152,8 @@ export const projects: Project[] = [
     tags: ["FastAPI", "MongoDB", "React", "REST API"],
     github: "https://github.com/codex11-svg",
     accent: "#FFE07D",
-    tilt: 1.5,
+    accentB: "#8BE0B0",
+    bg: "#141E2B",
     year: "2025",
     highlights: [
       "Async FastAPI REST services",
@@ -157,7 +173,8 @@ export const projects: Project[] = [
     tags: ["Python", "Streamlit", "Data Viz"],
     github: "https://github.com/codex11-svg/aiktc-feedback-streamlit",
     accent: "#8BE0B0",
-    tilt: -1.2,
+    accentB: "#F596A8",
+    bg: "#131C30",
     year: "2025",
   },
   {
@@ -172,7 +189,8 @@ export const projects: Project[] = [
     tags: ["React", "Tailwind", "Vite"],
     github: "https://github.com/codex11-svg/elite-club-website",
     accent: "#C5D1FF",
-    tilt: 1.7,
+    accentB: "#F9FCF4",
+    bg: "#161B34",
     year: "2025",
   },
   {
@@ -186,11 +204,18 @@ export const projects: Project[] = [
     category: "Systems",
     tags: ["Python", "Automation", "Scripts"],
     github: "https://github.com/codex11-svg/Beast-nihal",
-    accent: "#FF9BB4",
-    tilt: -2.0,
+    accent: "#F596A8",
+    accentB: "#6F7BA9",
+    bg: "#1A1832",
     year: "2025",
   },
 ];
+
+export const projects: Project[] = RAW_PROJECTS.map((p, i) => ({
+  ...p,
+  index: i + 1,
+  code: makeCode(i, RAW_PROJECTS.length),
+}));
 
 export const projectCategories = [
   "All",
@@ -198,4 +223,89 @@ export const projectCategories = [
   "Backend",
   "Frontend",
   "Systems",
-];
+] as const;
+
+const posterCache = new Map<string, string>();
+
+/**
+ * Generates a crisp, minimalist, offline-safe 4:3 poster card data URL for each project.
+ */
+export function getProjectPoster(item: Project): string {
+  const cached = posterCache.get(item.id);
+  if (cached) return cached;
+
+  const w = 640;
+  const h = 480;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return "";
+
+  const baseGrad = ctx.createLinearGradient(0, 0, w, h);
+  baseGrad.addColorStop(0, item.bg);
+  baseGrad.addColorStop(1, "#0E1226");
+  ctx.fillStyle = baseGrad;
+  ctx.fillRect(0, 0, w, h);
+
+  const glow = ctx.createRadialGradient(w * 0.72, h * 0.3, 10, w * 0.72, h * 0.3, 260);
+  glow.addColorStop(0, `${item.accent}55`);
+  glow.addColorStop(1, "transparent");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  ctx.strokeStyle = "rgba(249,252,244,0.05)";
+  ctx.lineWidth = 1;
+  for (let x = 0; x <= w; x += 80) {
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, h);
+    ctx.stroke();
+  }
+  for (let y = 0; y <= h; y += 80) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(w, y);
+    ctx.stroke();
+  }
+
+  ctx.strokeStyle = `${item.accent}66`;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(w * 0.72, h * 0.36, 92, 0, Math.PI * 2);
+  ctx.stroke();
+
+  ctx.fillStyle = "rgba(249,252,244,0.75)";
+  ctx.font = "600 15px monospace";
+  ctx.fillText(item.code, 36, 48);
+
+  ctx.fillStyle = item.accent;
+  ctx.font = "700 13px sans-serif";
+  ctx.fillText(item.eyebrow.toUpperCase(), 36, 74);
+
+  ctx.fillStyle = "rgba(249,252,244,0.09)";
+  ctx.font = "700 160px sans-serif";
+  ctx.fillText(String(item.index).padStart(2, "0"), w - 210, h - 46);
+
+  ctx.fillStyle = "#F9FCF4";
+  ctx.font = "700 44px sans-serif";
+  const words = item.title.split(" ");
+  let line1 = "";
+  let line2 = "";
+  for (const word of words) {
+    if ((line1 + " " + word).trim().length <= 15) {
+      line1 = (line1 + " " + word).trim();
+    } else {
+      line2 = (line2 + " " + word).trim();
+    }
+  }
+  ctx.fillText(line1, 36, h - (line2 ? 104 : 60));
+  if (line2) ctx.fillText(line2, 36, h - 54);
+
+  ctx.fillStyle = item.accent;
+  ctx.fillRect(36, h - 30, 56, 4);
+
+  const url = canvas.toDataURL("image/jpeg", 0.92);
+  posterCache.set(item.id, url);
+  return url;
+}

@@ -46,11 +46,12 @@ export default function ThreeBackdrop() {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
+    const hasFinePointer = window.matchMedia("(pointer: fine)").matches;
 
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({
-        antialias: true,
+        antialias: hasFinePointer,
         alpha: true,
         powerPreference: "high-performance",
       });
@@ -58,8 +59,8 @@ export default function ThreeBackdrop() {
       return;
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, hasFinePointer ? 2 : 1.5));
+    renderer.setSize(container.clientWidth, Math.max(container.clientHeight, 1));
     renderer.setClearColor(0x000000, 0);
     container.appendChild(renderer.domElement);
 
@@ -75,8 +76,10 @@ export default function ThreeBackdrop() {
     camera.position.set(0, 5.2, 14);
     camera.lookAt(0, -1.2, 0);
 
-    // 1. True 3D wave-displaced perspective floor grid
-    const floorGeo = new THREE.PlaneGeometry(56, 44, 52, 42);
+    // Lower segment count on touch devices for smooth 60fps on iOS/Android
+    const segsX = hasFinePointer ? 52 : 28;
+    const segsZ = hasFinePointer ? 42 : 22;
+    const floorGeo = new THREE.PlaneGeometry(56, 44, segsX, segsZ);
     floorGeo.rotateX(-Math.PI / 2);
 
     const gridUniforms = {
@@ -100,14 +103,12 @@ export default function ThreeBackdrop() {
     floorMesh.position.y = -4.2;
     scene.add(floorMesh);
 
-    // 2. Subtle upper ceiling depth grid
     const ceilMesh = new THREE.Mesh(floorGeo, floorMat);
     ceilMesh.position.y = 10.5;
     ceilMesh.rotation.z = Math.PI;
     scene.add(ceilMesh);
 
-    // 3. 3D floating depth particles
-    const particleCount = 160;
+    const particleCount = hasFinePointer ? 160 : 70;
     const pPositions = new Float32Array(particleCount * 3);
     for (let i = 0; i < particleCount; i++) {
       pPositions[i * 3] = (Math.random() - 0.5) * 38;
@@ -126,7 +127,6 @@ export default function ThreeBackdrop() {
     const points = new THREE.Points(pGeo, pMat);
     scene.add(points);
 
-    // 4. Left & right 3D wireframe polyhedra framing depth margins
     const icoGeo = new THREE.IcosahedronGeometry(2.1, 1);
     const icoMat = new THREE.MeshBasicMaterial({
       color: 0xf596a8,
@@ -149,7 +149,6 @@ export default function ThreeBackdrop() {
     torusRight.position.set(11.5, 1.4, -7);
     scene.add(torusRight);
 
-    // Mouse & scroll reactivity
     const targetMouse = new THREE.Vector2(0, 0);
     const onMouseMove = (e: MouseEvent) => {
       targetMouse.x = (e.clientX / window.innerWidth) * 2 - 1;
@@ -164,12 +163,26 @@ export default function ThreeBackdrop() {
       gridUniforms.uScroll.value = progress;
     };
 
-    window.addEventListener("mousemove", onMouseMove, { passive: true });
+    if (hasFinePointer) {
+      window.addEventListener("mousemove", onMouseMove, { passive: true });
+    }
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
-    // Responsive sizing
+    // Prevent WebGL crash/blank box on iOS Safari memory pressure & Android GPU resets
+    let contextLost = false;
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+      contextLost = true;
+    };
+    const onContextRestored = () => {
+      contextLost = false;
+    };
+    renderer.domElement.addEventListener("webglcontextlost", onContextLost);
+    renderer.domElement.addEventListener("webglcontextrestored", onContextRestored);
+
     const ro = new ResizeObserver(() => {
+      if (contextLost) return;
       const w = container.clientWidth;
       const h = Math.max(container.clientHeight, 1);
       camera.aspect = w / h;
@@ -178,7 +191,6 @@ export default function ThreeBackdrop() {
     });
     ro.observe(container);
 
-    // Pause animation when off-screen for smooth battery/GPU usage
     let inView = true;
     const io = new IntersectionObserver(
       (entries) => {
@@ -193,7 +205,7 @@ export default function ThreeBackdrop() {
 
     const animate = () => {
       rafId = requestAnimationFrame(animate);
-      if (!inView && !prefersReduced) return;
+      if (contextLost || !inView) return;
 
       const t = prefersReduced ? 0 : clock.getElapsedTime();
       gridUniforms.uTime.value = t;
@@ -217,8 +229,12 @@ export default function ThreeBackdrop() {
       cancelAnimationFrame(rafId);
       ro.disconnect();
       io.disconnect();
-      window.removeEventListener("mousemove", onMouseMove);
+      if (hasFinePointer) {
+        window.removeEventListener("mousemove", onMouseMove);
+      }
       window.removeEventListener("scroll", onScroll);
+      renderer.domElement.removeEventListener("webglcontextlost", onContextLost);
+      renderer.domElement.removeEventListener("webglcontextrestored", onContextRestored);
       floorGeo.dispose();
       floorMat.dispose();
       pGeo.dispose();
