@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
 import { Heart, Cloud, Smiley, Squiggle } from "./Stickers";
 import { personal } from "../data/personal";
+import Magnetic from "./Magnetic";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -153,14 +154,16 @@ export default function About() {
             ))}
           </div>
 
-          <a
-            href={personal.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#f9fcf4] text-[#141838] font-b pill-text px-6 py-4 hover:bg-[#F596A8] transition-colors"
-          >
-            Explore GitHub <ArrowUpRight className="w-4 h-4" />
-          </a>
+          <Magnetic className="mt-8">
+            <a
+              href={personal.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#f9fcf4] text-[#141838] font-b pill-text px-6 py-4 hover:bg-[#F596A8] transition-colors"
+            >
+              Explore GitHub <ArrowUpRight className="w-4 h-4" />
+            </a>
+          </Magnetic>
         </div>
       </div>
     </section>

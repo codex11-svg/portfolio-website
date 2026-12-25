@@ -4,9 +4,11 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
+import WaveCanvas from "./components/WaveCanvas";
 import Projects from "./components/Projects";
 import About from "./components/About";
 import Experience from "./components/Experience";
+import Ticker from "./components/Ticker";
 import Quote from "./components/Quote";
 import Skills from "./components/Skills";
 import Footer from "./components/Footer";
@@ -132,9 +134,11 @@ export default function App() {
       <Navbar ready={loaded} />
       <main>
         <Hero ready={loaded} />
+        <WaveCanvas />
         <Projects />
         <About />
         <Experience />
+        <Ticker />
         <Quote />
         <Skills />
       </main>

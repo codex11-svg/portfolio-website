@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { personal } from "../data/personal";
+import Magnetic from "./Magnetic";
 
 const LINKS = [
   { label: "Work", href: "#projects" },
@@ -78,13 +79,15 @@ export default function Navbar({ ready = true }: { ready?: boolean }) {
         </button>
 
         <div className="pointer-events-auto flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => go("#contact")}
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#f9fcf4] text-[#141838] pill-text font-b px-5 py-3 border border-[#141838] hover:bg-[#F596A8] transition-colors cursor-pointer"
-          >
-            Hire Me <ArrowUpRight className="w-4 h-4" />
-          </button>
+          <Magnetic className="hidden sm:inline-block">
+            <button
+              type="button"
+              onClick={() => go("#contact")}
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#f9fcf4] text-[#141838] pill-text font-b px-5 py-3 border border-[#141838] hover:bg-[#F596A8] transition-colors cursor-pointer"
+            >
+              Hire Me <ArrowUpRight className="w-4 h-4" />
+            </button>
+          </Magnetic>
           <button
             type="button"
             onClick={() => setOpen(!open)}

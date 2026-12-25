@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import { Heart, Star, Sparkle } from "./Stickers";
 import { GithubIcon, LinkedinIcon } from "./Icons";
+import Magnetic from "./Magnetic";
 import { personal } from "../data/personal";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -41,24 +42,6 @@ export default function Footer() {
     return () => ctx.revert();
   }, []);
 
-  const magnetic = (e: React.MouseEvent<HTMLElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    gsap.to(e.currentTarget, {
-      x: (e.clientX - r.left - r.width / 2) * 0.28,
-      y: (e.clientY - r.top - r.height / 2) * 0.28,
-      duration: 0.4,
-      ease: "power2.out",
-    });
-  };
-  const reset = (e: React.MouseEvent<HTMLElement>) => {
-    gsap.to(e.currentTarget, {
-      x: 0,
-      y: 0,
-      duration: 0.6,
-      ease: "elastic.out(1,0.4)",
-    });
-  };
-
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(personal.email);
@@ -90,58 +73,58 @@ export default function Footer() {
         </h2>
 
         <div className="footer-fade mt-8 flex flex-wrap items-center justify-center gap-3">
-          <a
-            href={`mailto:${personal.email}`}
-            onMouseMove={magnetic}
-            onMouseLeave={reset}
-            className="inline-flex items-center gap-2 rounded-full bg-[#f9fcf4] text-[#141838] font-b pill-text px-7 py-4 hover:bg-[#F596A8] transition-colors"
-          >
-            <Mail className="w-5 h-5" /> {personal.email}{" "}
-            <ArrowUpRight className="w-5 h-5" />
-          </a>
+          <Magnetic>
+            <a
+              href={`mailto:${personal.email}`}
+              className="inline-flex items-center gap-2 rounded-full bg-[#f9fcf4] text-[#141838] font-b pill-text px-7 py-4 hover:bg-[#F596A8] transition-colors"
+            >
+              <Mail className="w-5 h-5" /> {personal.email}{" "}
+              <ArrowUpRight className="w-5 h-5" />
+            </a>
+          </Magnetic>
 
-          <button
-            type="button"
-            onClick={copyEmail}
-            onMouseMove={magnetic}
-            onMouseLeave={reset}
-            className="inline-flex items-center gap-2 rounded-full bg-[#46517b] border border-[#615e83] text-[#f9fcf4] font-b pill-text px-6 py-4 hover:bg-[#F596A8] hover:text-[#141838] transition-colors cursor-pointer"
-          >
-            {copied ? (
-              <>
-                <Check className="w-4 h-4" /> Copied!
-              </>
-            ) : (
-              <>
-                <Copy className="w-4 h-4" /> Copy
-              </>
-            )}
-          </button>
+          <Magnetic>
+            <button
+              type="button"
+              onClick={copyEmail}
+              className="inline-flex items-center gap-2 rounded-full bg-[#46517b] border border-[#615e83] text-[#f9fcf4] font-b pill-text px-6 py-4 hover:bg-[#F596A8] hover:text-[#141838] transition-colors cursor-pointer"
+            >
+              {copied ? (
+                <>
+                  <Check className="w-4 h-4" /> Copied!
+                </>
+              ) : (
+                <>
+                  <Copy className="w-4 h-4" /> Copy
+                </>
+              )}
+            </button>
+          </Magnetic>
         </div>
 
         <div className="footer-fade mt-7 flex items-center justify-center gap-3">
-          <a
-            href={personal.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            onMouseMove={magnetic}
-            onMouseLeave={reset}
-            className="grid place-items-center w-12 h-12 rounded-full bg-[#46517b] border border-[#615e83] text-[#f9fcf4] hover:bg-[#F596A8] hover:text-[#141838] transition-colors"
-          >
-            <GithubIcon className="w-5 h-5" />
-          </a>
-          <a
-            href={personal.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            onMouseMove={magnetic}
-            onMouseLeave={reset}
-            className="grid place-items-center w-12 h-12 rounded-full bg-[#46517b] border border-[#615e83] text-[#f9fcf4] hover:bg-[#F596A8] hover:text-[#141838] transition-colors"
-          >
-            <LinkedinIcon className="w-5 h-5" />
-          </a>
+          <Magnetic>
+            <a
+              href={personal.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              className="grid place-items-center w-12 h-12 rounded-full bg-[#46517b] border border-[#615e83] text-[#f9fcf4] hover:bg-[#F596A8] hover:text-[#141838] transition-colors"
+            >
+              <GithubIcon className="w-5 h-5" />
+            </a>
+          </Magnetic>
+          <Magnetic>
+            <a
+              href={personal.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="grid place-items-center w-12 h-12 rounded-full bg-[#46517b] border border-[#615e83] text-[#f9fcf4] hover:bg-[#F596A8] hover:text-[#141838] transition-colors"
+            >
+              <LinkedinIcon className="w-5 h-5" />
+            </a>
+          </Magnetic>
         </div>
       </div>
 

@@ -79,9 +79,14 @@ export default function Experience() {
               }`}
             >
               <span className="absolute inset-0 bg-[#F596A8] origin-bottom scale-y-0 group-hover:scale-y-100 transition-transform duration-500 ease-[cubic-bezier(.76,0,.24,1)]" />
-              <p className="relative md:col-span-2 text-sm font-b text-[#f9fcf4]/55 group-hover:text-[#141838] transition-colors">
-                {it.period}
-              </p>
+              <div className="relative md:col-span-2 flex items-center gap-3">
+                <span className="font-mono text-xs tabular-nums text-[#F596A8] group-hover:text-[#141838]/75 transition-colors">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <p className="text-sm font-b text-[#f9fcf4]/55 group-hover:text-[#141838] transition-colors">
+                  {it.period}
+                </p>
+              </div>
               <div className="relative md:col-span-4">
                 <h3 className="font-d font-bold tracking-tight text-xl md:text-2xl leading-tight group-hover:text-[#141838] transition-colors">
                   {it.title}
