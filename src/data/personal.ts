@@ -1,33 +1,38 @@
 export const personal = {
   name: "Nihal Mujawar",
+  firstName: "Nihal",
+  lastName: "Mujawar",
   username: "codex11-svg",
-  title: "Full-Stack Developer",
-  subtitle: "Electronics & Computer Science Engineer",
-  tagline: "Engineering scalable full-stack web apps",
-  location: "India",
-  locationEmoji: "🇮🇳",
+  title: "Full-Stack Builder",
+  subtitle: "Electronics & Computer Science Student",
+  tagline: "Finding the extraordinary in the ordinary — building practical systems for real people.",
+  location: "Chiplun, Maharashtra, India",
+  shortLocation: "Chiplun, IN",
   email: "nihalasifmujawar@gmail.com",
   github: "https://github.com/codex11-svg",
   linkedin: "https://linkedin.com",
   avatar: "https://avatars.githubusercontent.com/u/225016593?v=4",
   bio: {
     short:
-      "Electronics & Computer Science Engineering student building high-throughput REST APIs, responsive UIs, and low-level hardware-software interfaces.",
+      "A 3rd-year Electronics & Computer Science student and full-stack builder from Chiplun — crafting offline-first web apps, fast APIs, and playful interfaces that actually hold up in the real world.",
     long:
-      "I'm Nihal Mujawar, an Electronics & Computer Science Engineering student and Full-Stack Developer based in India. I specialize in distributed backend design, real-time database syncing, and embedded system integration — engineering scalable full-stack web apps with FastAPI, MongoDB, Firebase, and React.",
+      "I'm Nihal Mujawar — a 3rd-year Electronics & Computer Science student and full-stack developer based in Chiplun, India. I like keeping architectures focused, resilient, and useful from every angle: shopkeeper, customer, and admin. From offline-first POS & ledger PWAs to Next.js event platforms, FastAPI backends, and embedded hardware interfaces, I'm always curious about how systems connect people.",
   },
-  headlines: [
-    "Engineering Scalable Full-Stack Web Apps",
-    "FastAPI + MongoDB + Firebase Backends",
-    "Embedded Systems + Microprocessor Architecture",
-    "Building Real-Time + Hyperlocal Platforms",
+  quote: {
+    prefix: "In life only three things are certain:",
+    highlight: "bugs, npm updates, and shipping at 2am",
+    attribution: "Nihal Mujawar",
+    context: "Building on a MacBook Air",
+  },
+  ticker: [
+    "Offline-First PWAs",
+    "Next.js & TypeScript",
+    "FastAPI + MongoDB",
+    "Tailwind & Framer Motion",
+    "Barcode & OCR Systems",
+    "Embedded Systems & 8086",
+    "Firebase & Firestore",
   ],
-  domains: [
-    "Distributed Backend Design",
-    "Real-Time Database Syncing",
-    "Embedded System Integration",
-  ],
-  // Real stats from GitHub API
   stats: {
     repos: 13,
     followers: 0,

@@ -5,58 +5,65 @@ export interface TimelineItem {
   period: string;
   description: string;
   tags?: string[];
-  emoji: string;
+  href?: string;
 }
 
 export const timeline: TimelineItem[] = [
   {
     type: "project",
-    title: "Chiplun Connect — Hyperlocal Platform",
-    organization: "Flagship Engineering Project",
-    period: "2025",
+    title: "Engineer Mode 2.0",
+    organization: "Elite Club · ECS, AIKTC",
+    period: "Dec 26",
     description:
-      "Engineered a hyperlocal ecosystem linking regional transport and local commerce. Built with Firestore real-time sync and mobile-first responsive UI optimized for low-bandwidth environments.",
-    tags: ["React", "Firebase", "Tailwind"],
-    emoji: "🚀",
+      "Shipped a Next.js registration & QR-scanning site for the 3-day Robotics & Electronics Workshop (Jan 10–12, 2027) with Lenis smooth scroll and motion choreography.",
+    tags: ["Next.js", "TypeScript", "QR Scanner"],
+    href: "https://robotics-signup.vercel.app/",
   },
   {
     type: "project",
-    title: "CabConnect — Real-Time Backend",
-    organization: "Backend Systems Project",
-    period: "2025",
+    title: "Offline-First POS & Ledger",
+    organization: "Kokan Demo Store · Chiplun",
+    period: "Nov 26",
     description:
-      "Built an async FastAPI backend with MongoDB aggregation pipelines for location-based spatial queries. Shipped end-to-end testing suite for CI stability.",
-    tags: ["FastAPI", "MongoDB", "REST API"],
-    emoji: "🚕",
+      "Built and tested an offline-first retail billing & ledger PWA with hybrid EAN-13 barcode and label OCR scanning for local shopkeepers.",
+    tags: ["PWA", "OCR", "Offline-First"],
+    href: "https://offline-first-pos-architecture.vercel.app/",
   },
   {
     type: "project",
-    title: "ECS Management System",
-    organization: "Institutional Tool",
+    title: "OmniShelf Multi-Portal SaaS",
+    organization: "Team Build",
+    period: "Oct 26",
+    description:
+      "Refactored a three-portal Next.js SaaS (Admin, Vendor, Consumer) supporting barcode scanning and offline-ready PWA flows.",
+    tags: ["Next.js", "SaaS", "Barcode"],
+  },
+  {
+    type: "project",
+    title: "Chiplun Connect & CabConnect",
+    organization: "Full-Stack & API Systems",
     period: "2025",
     description:
-      "Shipped a Python-based education management system deployed on Vercel, managing students, teachers, tasks and class coordinators for institutional workflows.",
-    tags: ["Python", "Vercel", "Deployment"],
-    emoji: "🎓",
+      "Engineered a hyperlocal Firestore-synced platform alongside an async FastAPI + MongoDB spatial query backend for real-time cab coordination.",
+    tags: ["FastAPI", "MongoDB", "Firebase"],
   },
   {
     type: "education",
-    title: "B.E. in Electronics & Computer Science",
-    organization: "Engineering College",
-    period: "2023 — Present",
+    title: "B.E. Electronics & Computer Science",
+    organization: "AIKTC · 3rd Year",
+    period: "2023 — Now",
     description:
-      "Pursuing Bachelor's in Electronics & Computer Science Engineering. Core focus on distributed backend design, embedded systems, and microprocessor architecture (including 8086 Assembly).",
-    tags: ["ECS", "Embedded Systems", "Microprocessors"],
-    emoji: "📚",
+      "Studying distributed backends, embedded hardware interfaces, microprocessor architecture (including 8086 Assembly), and practical software engineering.",
+    tags: ["ECS", "Embedded", "8086"],
   },
   {
     type: "achievement",
-    title: "Started Open-Source Journey",
-    organization: "GitHub — @codex11-svg",
-    period: "Aug 2025",
+    title: "Started Shipping on GitHub",
+    organization: "@codex11-svg",
+    period: "Aug 25",
     description:
-      "Joined GitHub and began shipping full-stack projects, REST APIs, and hardware-software interfaces. 13 public repositories shipped in the first year.",
-    tags: ["Open Source", "GitHub", "Shipping"],
-    emoji: "🌱",
+      "Opened my public GitHub journey — shipping full-stack web apps, REST APIs, Streamlit tools, and automation scripts.",
+    tags: ["Open Source", "Shipping"],
+    href: "https://github.com/codex11-svg",
   },
 ];

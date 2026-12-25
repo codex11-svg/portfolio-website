@@ -1,55 +1,55 @@
 export interface Skill {
   name: string;
-  icon: string;
   level: number;
-  learning?: boolean;
 }
 
 export const skills: Record<string, Skill[]> = {
   languages: [
-    { name: "Python", icon: "🐍", level: 88 },
-    { name: "JavaScript", icon: "⚡", level: 82 },
-    { name: "Java", icon: "☕", level: 75 },
-    { name: "C++", icon: "⚙️", level: 72 },
+    { name: "TypeScript", level: 88 },
+    { name: "Python", level: 88 },
+    { name: "JavaScript", level: 86 },
+    { name: "Java", level: 75 },
+    { name: "C++", level: 72 },
   ],
   frontend: [
-    { name: "React", icon: "⚛️", level: 85 },
-    { name: "Tailwind CSS", icon: "💨", level: 88 },
-    { name: "Vite", icon: "⚡", level: 80 },
-    { name: "HTML5", icon: "🌐", level: 92 },
-    { name: "CSS3", icon: "🎨", level: 88 },
+    { name: "Next.js", level: 88 },
+    { name: "React", level: 88 },
+    { name: "Tailwind CSS", level: 92 },
+    { name: "Framer Motion", level: 82 },
+    { name: "Shadcn / Radix UI", level: 84 },
+    { name: "Lenis Smooth Scroll", level: 78 },
   ],
   backend: [
-    { name: "FastAPI", icon: "⚡", level: 85 },
-    { name: "Node.js", icon: "🟢", level: 78 },
-    { name: "Express", icon: "🚂", level: 75 },
-    { name: "Firebase", icon: "🔥", level: 82 },
-    { name: "Docker", icon: "🐳", level: 65 },
+    { name: "FastAPI", level: 85 },
+    { name: "Node.js", level: 78 },
+    { name: "Express", level: 75 },
+    { name: "Firebase", level: 84 },
+    { name: "Docker", level: 65 },
   ],
   databases: [
-    { name: "MongoDB", icon: "🍃", level: 82 },
-    { name: "PostgreSQL", icon: "🐘", level: 72 },
-    { name: "Firestore", icon: "🔥", level: 80 },
+    { name: "Firestore", level: 84 },
+    { name: "MongoDB", level: 82 },
+    { name: "PostgreSQL", level: 72 },
   ],
   hardware: [
-    { name: "Arduino", icon: "🔌", level: 75 },
-    { name: "8086 Assembly", icon: "🧮", level: 68 },
-    { name: "Microprocessors", icon: "💾", level: 70 },
+    { name: "Arduino", level: 75 },
+    { name: "8086 Assembly", level: 68 },
+    { name: "Microprocessors", level: 70 },
   ],
   tools: [
-    { name: "Git", icon: "🌿", level: 88 },
-    { name: "GitHub", icon: "🐙", level: 90 },
-    { name: "Postman", icon: "📮", level: 85 },
-    { name: "VS Code", icon: "💻", level: 92 },
-    { name: "Linux", icon: "🐧", level: 75 },
+    { name: "Git & GitHub", level: 90 },
+    { name: "Vercel", level: 88 },
+    { name: "Postman", level: 85 },
+    { name: "VS Code", level: 94 },
+    { name: "Linux", level: 76 },
   ],
 };
 
 export const skillCategories = [
-  { key: "languages", label: "Languages", emoji: "💻" },
-  { key: "frontend", label: "Frontend", emoji: "🎨" },
-  { key: "backend", label: "Backend & Cloud", emoji: "⚙️" },
-  { key: "databases", label: "Data Stores", emoji: "🗄️" },
-  { key: "hardware", label: "Hardware / Systems", emoji: "🔌" },
-  { key: "tools", label: "Engineering Tools", emoji: "🛠️" },
+  { key: "languages", label: "Languages", color: "#FF9BB4" },
+  { key: "frontend", label: "Frontend & Motion", color: "#FFE07D" },
+  { key: "backend", label: "Backend & Cloud", color: "#8BE0B0" },
+  { key: "databases", label: "Data Stores", color: "#C5D1FF" },
+  { key: "hardware", label: "Hardware / Systems", color: "#FF9BB4" },
+  { key: "tools", label: "Shipping Tools", color: "#FFE07D" },
 ];

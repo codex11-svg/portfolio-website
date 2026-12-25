@@ -1,221 +1,216 @@
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { ArrowUpRight, MapPin, Terminal, Sparkles } from "lucide-react";
-import { GithubIcon } from "./Icons";
+import { useRef } from "react";
+import { motion, useMotionValue, useSpring, useScroll, useTransform } from "framer-motion";
+import { ArrowUpRight, Cpu, Terminal, Sparkles, Radio } from "lucide-react";
 import { personal } from "../data/personal";
-
-const roles = [
-  "Full-Stack Developer",
-  "Backend Engineer",
-  "Systems Engineer",
-  "React Developer",
-  "Embedded Systems",
-];
-
-function Typewriter() {
-  const [index, setIndex] = useState(0);
-  const [text, setText] = useState("");
-  const [deleting, setDeleting] = useState(false);
-
-  useEffect(() => {
-    const current = roles[index];
-    const speed = deleting ? 30 : 70;
-
-    const timeout = setTimeout(() => {
-      if (!deleting) {
-        if (text.length < current.length) {
-          setText(current.slice(0, text.length + 1));
-        } else {
-          setTimeout(() => setDeleting(true), 1600);
-        }
-      } else {
-        if (text.length > 0) {
-          setText(current.slice(0, text.length - 1));
-        } else {
-          setDeleting(false);
-          setIndex((i) => (i + 1) % roles.length);
-        }
-      }
-    }, speed);
-
-    return () => clearTimeout(timeout);
-  }, [text, deleting, index]);
-
-  return (
-    <span className="inline-flex items-baseline">
-      <span className="gradient-text-accent">{text}</span>
-      <span className="cursor-blink ml-1 w-[3px] h-[0.85em] bg-[#58A6FF] align-baseline" />
-    </span>
-  );
-}
+import { projects } from "../data/projects";
 
 export default function Hero() {
+  const heroRef = useRef<HTMLElement | null>(null);
+  const latestProject = projects.find((p) => p.isLatest) ?? projects[0];
+
+  // Subtle cursor parallax for the collage objects
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const springX = useSpring(mouseX, { stiffness: 120, damping: 20 });
+  const springY = useSpring(mouseY, { stiffness: 120, damping: 20 });
+
+  // Scroll parallax
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const wordmarkY = useTransform(scrollYProgress, [0, 1], [0, -70]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 40]);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    mouseX.set(nx * 24);
+    mouseY.set(ny * 18);
+  };
+
   return (
     <section
-      id="home"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-28 pb-16"
+      id="top"
+      ref={heroRef}
+      onMouseMove={handleMouseMove}
+      className="relative min-h-[100svh] flex flex-col justify-between overflow-hidden pt-20 sm:pt-24 pb-8 sm:pb-12 px-4 sm:px-8"
     >
-      <div className="absolute inset-0 grid-bg opacity-70" />
-
-      {/* Single subtle orb */}
+      {/* Monumental edge-to-edge pink display wordmark */}
       <motion.div
-        animate={{ x: [0, 30, 0], y: [0, -20, 0] }}
-        transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-        className="orb top-1/3 left-1/4 w-[500px] h-[500px] bg-[#58A6FF] opacity-30"
-      />
+        style={{ y: wordmarkY }}
+        initial={{ opacity: 0, y: 28 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        className="max-w-[1440px] w-full mx-auto text-center select-none pointer-events-none z-10 mt-2 sm:mt-4"
+      >
+        <h1 className="wordmark-display text-[#FF9BB4] text-[clamp(3.6rem,13.5vw,13.2rem)] leading-[0.86] tracking-[-0.052em]">
+          {personal.name}
+        </h1>
+      </motion.div>
 
-      <div className="relative z-10 max-w-5xl mx-auto px-6">
-        {/* Status bar */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="flex items-center justify-between gap-4 mb-10 pb-6 border-b border-white/5"
-        >
-          <div className="flex items-center gap-3">
-            <div className="flex gap-1.5">
-              <div className="w-2 h-2 rounded-full bg-[#F5F7FA]/10" />
-              <div className="w-2 h-2 rounded-full bg-[#F5F7FA]/10" />
-              <div className="w-2 h-2 rounded-full bg-[#58A6FF]" />
+      {/* Centerpiece living collage ("snapshots into the builder's mind") */}
+      <motion.div
+        style={{ y: portraitY }}
+        className="relative max-w-[1100px] w-full mx-auto flex-1 flex items-center justify-center -mt-4 sm:-mt-12 md:-mt-16 z-20"
+      >
+        <div className="relative w-[270px] sm:w-[340px] md:w-[390px] aspect-square flex items-center justify-center">
+          {/* Sticker 1: Terminal pill (top-left) */}
+          <motion.div
+            style={{
+              x: useTransform(springX, (v) => v * -0.9),
+              y: useTransform(springY, (v) => v * -0.9),
+              ["--sticker-rot" as string]: "-10deg",
+            }}
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.25, duration: 0.5 }}
+            className="sticker-float absolute -top-6 -left-6 sm:-top-8 sm:-left-16 z-30 rounded-2xl bg-[#F9FCF4] text-[#1D2440] px-4 py-3 shadow-2xl border-2 border-[#1D2440]/10"
+          >
+            <div className="flex items-center gap-2 font-mono text-xs font-bold">
+              <Terminal className="w-4 h-4 text-[#FF9BB4]" />
+              <span>next + ts</span>
             </div>
-            <span className="font-mono text-xs text-[#6B7280]">
-              nihal@portfolio ~ %
-            </span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C7F284] opacity-60" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#C7F284]" />
-            </span>
-            <span className="text-xs font-mono text-[#6B7280] tracking-wider uppercase hidden sm:inline">
-              Available for work
-            </span>
-          </div>
-        </motion.div>
+          </motion.div>
 
-        {/* Eyebrow */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="flex items-center gap-2 mb-6"
+          {/* Sticker 2: Hardware chip (top-right) */}
+          <motion.div
+            style={{
+              x: useTransform(springX, (v) => v * 1.1),
+              y: useTransform(springY, (v) => v * -0.7),
+              ["--sticker-rot" as string]: "8deg",
+            }}
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.35, duration: 0.5 }}
+            className="sticker-float absolute -top-4 -right-5 sm:-top-6 sm:-right-14 z-30 rounded-2xl bg-[#FFE07D] text-[#1D2440] px-4 py-2.5 shadow-2xl"
+          >
+            <div className="flex items-center gap-2 font-bold text-xs sm:text-sm tracking-tight">
+              <Cpu className="w-4 h-4" />
+              <span>ECS · 3rd Yr</span>
+            </div>
+          </motion.div>
+
+          {/* Sticker 3: Offline-First badge (mid-right) */}
+          <motion.div
+            style={{
+              x: useTransform(springX, (v) => v * 0.75),
+              y: useTransform(springY, (v) => v * 0.9),
+              ["--sticker-rot" as string]: "-6deg",
+            }}
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.45, duration: 0.5 }}
+            className="sticker-float absolute bottom-10 -right-8 sm:-right-20 z-30 rounded-full bg-[#8BE0B0] text-[#1D2440] px-4 py-2 shadow-2xl"
+          >
+            <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider">
+              <Radio className="w-3.5 h-3.5" />
+              <span>Offline-First</span>
+            </div>
+          </motion.div>
+
+          {/* Sticker 4: Pink Spark badge (mid-left) */}
+          <motion.div
+            style={{
+              x: useTransform(springX, (v) => v * -0.6),
+              y: useTransform(springY, (v) => v * 0.8),
+              ["--sticker-rot" as string]: "12deg",
+            }}
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.5, duration: 0.5 }}
+            className="sticker-float absolute bottom-14 -left-7 sm:-left-16 z-30 rounded-full bg-[#FF9BB4] text-[#1D2440] px-3.5 py-2 shadow-2xl"
+          >
+            <div className="flex items-center gap-1 font-bold text-xs">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>{personal.shortLocation}</span>
+            </div>
+          </motion.div>
+
+          {/* Torn-paper cutout frame holding Nihal's real GitHub portrait */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9, rotate: -2 }}
+            animate={{ opacity: 1, scale: 1, rotate: -1 }}
+            transition={{ delay: 0.15, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            whileHover={{ rotate: 1, scale: 1.02 }}
+            className="torn-frame w-full h-full flex items-center justify-center relative"
+          >
+            <img
+              src={personal.avatar}
+              alt={`${personal.name} portrait`}
+              className="w-full h-full object-cover rounded-xl bg-[#252D4F]"
+            />
+          </motion.div>
+        </div>
+      </motion.div>
+
+      {/* Bottom row: Tilted "Latest" Polaroid card (left) + quick anchor links (right) */}
+      <div className="max-w-[1440px] w-full mx-auto flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 z-30 mt-8 sm:mt-0">
+        {/* Bottom-left tilted Latest Polaroid */}
+        <motion.a
+          href={latestProject.live ?? latestProject.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          initial={{ opacity: 0, y: 24, rotate: -4 }}
+          animate={{ opacity: 1, y: 0, rotate: -3 }}
+          transition={{ delay: 0.55, duration: 0.6 }}
+          whileHover={{ rotate: 0, y: -6, scale: 1.03 }}
+          className="polaroid-card polaroid-peel group relative w-[240px] sm:w-[265px] p-3 pb-4 block cursor-pointer"
         >
-          <div className="h-px w-10 bg-[#58A6FF]" />
-          <span className="font-mono text-xs text-[#58A6FF] uppercase tracking-[0.2em]">
-            Full-Stack & Systems Engineer
+          <span className="absolute -top-3.5 left-4 inline-flex items-center rounded-full bg-[#FF9BB4] text-[#1D2440] text-[11px] font-bold uppercase tracking-wider px-3 py-1 shadow-md">
+            Latest
           </span>
-        </motion.div>
-
-        {/* Name */}
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.15 }}
-          className="font-display font-bold text-[clamp(3rem,10vw,8rem)] leading-[0.9] tracking-[-0.04em] mb-6"
-        >
-          <span className="block text-[#F5F7FA]">Nihal</span>
-          <span className="block text-[#F5F7FA]">
-            Mujawar<span className="text-[#58A6FF]">.</span>
-          </span>
-        </motion.h1>
-
-        {/* Typewriter */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="font-display text-2xl md:text-4xl font-semibold mb-8 h-12 md:h-14 flex items-center"
-        >
-          <Terminal className="w-5 h-5 md:w-6 md:h-6 text-[#58A6FF] mr-3" />
-          <Typewriter />
-        </motion.div>
-
-        {/* Description */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          className="text-lg md:text-xl text-[#9CA3AF] max-w-2xl mb-10 leading-relaxed"
-        >
-          Engineering scalable full-stack web apps, real-time backends, and
-          embedded systems — from{" "}
-          <span className="text-[#F5F7FA] font-medium">FastAPI + MongoDB</span>{" "}
-          to{" "}
-          <span className="text-[#F5F7FA] font-medium">React + Firebase</span>{" "}
-          and <span className="text-[#F5F7FA] font-medium">Arduino</span>.
-        </motion.p>
-
-        {/* CTAs */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="flex flex-wrap items-center gap-3 mb-12"
-        >
-          <a
-            href="#projects"
-            className="group px-6 py-3.5 rounded-lg bg-[#F5F7FA] text-[#05070A] font-semibold hover:bg-white transition flex items-center gap-2 text-[15px]"
-          >
-            View my work
-            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-          </a>
-          <a
-            href={`mailto:${personal.email}`}
-            className="px-6 py-3.5 rounded-lg glass text-[#F5F7FA] font-semibold hover:bg-white/5 transition flex items-center gap-2 text-[15px] border border-white/10"
-          >
-            Get in touch
-          </a>
-          <a
-            href={personal.github}
-            target="_blank"
-            rel="noreferrer"
-            className="hidden sm:flex items-center gap-2 px-6 py-3.5 rounded-lg text-[#9CA3AF] hover:text-[#F5F7FA] transition font-mono text-sm"
-          >
-            <GithubIcon className="w-4 h-4" />
-            @codex11-svg
-          </a>
-        </motion.div>
-
-        {/* Meta strip */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.8 }}
-          className="flex flex-wrap items-center gap-6 text-sm text-[#6B7280] pt-6 border-t border-white/5"
-        >
-          <div className="flex items-center gap-2">
-            <MapPin className="w-4 h-4 text-[#58A6FF]" />
-            <span>{personal.locationEmoji} {personal.location}</span>
+          <div className="rounded-lg bg-[#1D2440] text-[#F9FCF4] p-3.5 flex flex-col justify-between min-h-[100px]">
+            <div className="flex items-start justify-between gap-2">
+              <span className="font-mono text-[10px] uppercase tracking-widest text-[#FF9BB4]">
+                {latestProject.eyebrow}
+              </span>
+              <ArrowUpRight className="w-4 h-4 text-[#FF9BB4] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
+            </div>
+            <p className="font-bold text-lg leading-tight mt-2 text-[#F9FCF4]">
+              {latestProject.title}
+            </p>
           </div>
-          <div className="w-1 h-1 rounded-full bg-white/10" />
-          <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-[#C7F284]" />
-            <span>B.E. Electronics & Computer Science</span>
-          </div>
-          <div className="w-1 h-1 rounded-full bg-white/10 hidden sm:block" />
-          <div className="hidden sm:flex items-center gap-2">
-            <span className="text-[#58A6FF] font-mono">13</span>
-            <span>public repos shipped</span>
-          </div>
+          <p className="mt-2.5 px-1 text-[11px] font-mono text-[#1D2440]/75 flex items-center justify-between">
+            <span>Live on Vercel</span>
+            <span>{latestProject.year}</span>
+          </p>
+        </motion.a>
+
+        {/* Bottom-right quick category pills */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.65, duration: 0.5 }}
+          className="flex flex-wrap items-center gap-2.5"
+        >
+          {[
+            { label: "projects", href: "#projects" },
+            { label: "latest", href: "#experience" },
+            { label: "about", href: "#about" },
+            { label: "stack", href: "#skills" },
+          ].map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="rounded-full border border-[#6F7BA9]/45 bg-[#151A30]/55 backdrop-blur-sm px-4 py-2 text-xs sm:text-sm font-medium lowercase text-[#F9FCF4] hover:bg-[#FF9BB4] hover:text-[#1D2440] hover:border-[#FF9BB4] transition-colors"
+            >
+              {link.label}
+            </a>
+          ))}
         </motion.div>
       </div>
 
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-      >
-        <span className="text-[10px] font-mono text-[#6B7280] uppercase tracking-[0.3em]">
-          scroll
-        </span>
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-          className="w-px h-10 bg-gradient-to-b from-[#58A6FF] to-transparent"
-        />
-      </motion.div>
+      {/* Editorial tagline band right below hero inside the canvas */}
+      <div className="max-w-[1200px] w-full mx-auto text-center mt-16 sm:mt-24 pt-12 border-t border-[#6F7BA9]/25">
+        <p className="wordmark-display text-2xl sm:text-4xl md:text-5xl text-[#F9FCF4] leading-[1.12] tracking-[-0.03em] text-balance">
+          Finding the extraordinary in the ordinary —{" "}
+          <span className="editorial-italic text-[#FF9BB4] font-semibold">
+            building practical systems for real people.
+          </span>
+        </p>
+      </div>
     </section>
   );
 }

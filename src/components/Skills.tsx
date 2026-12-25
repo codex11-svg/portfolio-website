@@ -1,99 +1,93 @@
-import { motion, useInView } from "framer-motion";
-import { useRef, useState } from "react";
+import { motion } from "framer-motion";
+import { personal } from "../data/personal";
 import { skills, skillCategories } from "../data/skills";
 
 export default function Skills() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
-  const [active, setActive] = useState("languages");
-
-  const activeSkills = skills[active] || [];
-
   return (
-    <section id="skills" className="relative py-28 px-6" ref={ref}>
-      <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+    <section id="skills" className="relative py-20 sm:py-28 px-4 sm:px-8 border-t border-[#6F7BA9]/25 overflow-hidden">
+      {/* Playful Trevor-style Quote Break */}
+      <div className="max-w-[1200px] mx-auto text-center mb-20 sm:mb-28">
+        <motion.blockquote
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6 }}
-          className="mb-16 grid md:grid-cols-12 gap-6 items-end"
+          className="wordmark-display text-3xl sm:text-5xl md:text-6xl text-[#F9FCF4] leading-[1.08] tracking-[-0.035em]"
         >
-          <div className="md:col-span-8">
-            <div className="flex items-center gap-3 mb-4">
-              <span className="font-mono text-xs text-[#58A6FF] tracking-[0.2em] uppercase">
-                02 — Stack
+          {personal.quote.prefix}{" "}
+          <span className="editorial-italic text-[#FF9BB4]">
+            {personal.quote.highlight}.
+          </span>
+        </motion.blockquote>
+        <p className="mt-6 font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-[#6F7BA9]">
+          {personal.quote.attribution} · {personal.quote.context}
+        </p>
+      </div>
+
+      {/* Kinetic Ticker Ribbon */}
+      <div className="relative -mx-4 sm:-mx-8 py-4 mb-20 bg-[#FF9BB4] text-[#1D2440] overflow-hidden -rotate-1 shadow-xl">
+        <div className="flex w-max animate-marquee whitespace-nowrap">
+          {[...personal.ticker, ...personal.ticker, ...personal.ticker, ...personal.ticker].map(
+            (item, idx) => (
+              <span
+                key={`${item}-${idx}`}
+                className="inline-flex items-center gap-6 px-6 text-lg sm:text-2xl font-extrabold tracking-tight"
+              >
+                <span>{item}</span>
+                <span className="h-2.5 w-2.5 rounded-full bg-[#1D2440]" />
               </span>
-              <div className="h-px flex-1 max-w-[60px] bg-white/10" />
-            </div>
-            <h2 className="font-display text-4xl md:text-6xl font-bold text-[#F5F7FA] tracking-[-0.03em] leading-[0.95]">
-              Tools I use <span className="gradient-text-accent">daily.</span>
-            </h2>
-          </div>
-          <p className="md:col-span-4 text-[#9CA3AF] text-[15px] leading-relaxed">
-            The languages, frameworks and tools I rely on to ship production
-            software — from web stacks to embedded systems.
+            )
+          )}
+        </div>
+      </div>
+
+      {/* Stack Grid */}
+      <div className="max-w-[1440px] mx-auto">
+        <div className="mb-12 sm:mb-14">
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#FF9BB4] mb-3">
+            Toolkit
           </p>
-        </motion.div>
+          <h2 className="wordmark-display text-5xl sm:text-7xl md:text-8xl text-[#F9FCF4]">
+            Stack{" "}
+            <span className="editorial-italic text-[#FF9BB4] text-4xl sm:text-6xl md:text-7xl block sm:inline">
+              under the hood
+            </span>
+          </h2>
+        </div>
 
-        {/* Tabs */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="flex flex-wrap gap-2 mb-10"
-        >
-          {skillCategories.map((cat) => (
-            <button
-              key={cat.key}
-              onClick={() => setActive(cat.key)}
-              className={`px-4 py-2 rounded-lg font-mono text-xs tracking-wider uppercase transition-all flex items-center gap-2 ${
-                active === cat.key
-                  ? "bg-[#F5F7FA] text-[#05070A] font-semibold"
-                  : "text-[#9CA3AF] hover:text-[#F5F7FA] bg-white/5 border border-white/5 hover:border-white/10"
-              }`}
-            >
-              <span>{cat.emoji}</span>
-              {cat.label}
-            </button>
-          ))}
-        </motion.div>
-
-        {/* Skills grid */}
-        <motion.div
-          key={active}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"
-        >
-          {activeSkills.map((skill, i) => (
-            <motion.div
-              key={skill.name}
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: i * 0.04 }}
-              className="group p-5 rounded-2xl glass hover:border-[#58A6FF]/30 transition-all hover-lift relative"
-            >
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-[#0A0D14] border border-white/10 flex items-center justify-center text-lg group-hover:border-[#58A6FF]/40 transition-colors">
-                    {skill.icon}
-                  </div>
-                  <span className="font-medium text-[#F5F7FA]">{skill.name}</span>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {skillCategories.map((cat, idx) => {
+            const list = skills[cat.key] ?? [];
+            return (
+              <motion.div
+                key={cat.key}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ delay: idx * 0.05, duration: 0.45 }}
+                className="rounded-2xl bg-[#252D4F]/85 border border-[#6F7BA9]/30 p-6 hover:border-[#FF9BB4]/60 transition-colors"
+              >
+                <div className="flex items-center justify-between mb-5">
+                  <h3 className="text-xl font-bold text-[#F9FCF4]">{cat.label}</h3>
+                  <span
+                    className="h-3.5 w-3.5 rounded-full"
+                    style={{ backgroundColor: cat.color }}
+                  />
                 </div>
-                <span className="font-mono text-xs text-[#58A6FF]">{skill.level}</span>
-              </div>
-              <div className="relative h-1 bg-[#0A0D14] rounded-full overflow-hidden">
-                <motion.div
-                  initial={{ width: 0 }}
-                  animate={{ width: `${skill.level}%` }}
-                  transition={{ duration: 1, delay: i * 0.04, ease: "easeOut" }}
-                  className="absolute inset-y-0 left-0 bg-gradient-to-r from-[#58A6FF] to-[#22D3EE] rounded-full"
-                />
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
+                <div className="flex flex-wrap gap-2">
+                  {list.map((s) => (
+                    <span
+                      key={s.name}
+                      className="rounded-full bg-[#1D2440] text-[#F9FCF4] border border-[#6F7BA9]/35 px-3.5 py-1.5 text-xs sm:text-sm font-semibold hover:bg-[#F9FCF4] hover:text-[#1D2440] transition-colors"
+                    >
+                      {s.name}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
